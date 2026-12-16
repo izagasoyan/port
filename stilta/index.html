@@ -47,9 +47,12 @@ a{color:inherit;text-decoration:none}
 .hero .sub{margin:24px 0 0;font-size:var(--b);max-width:24em}
 .hero .loc{margin:8px 0 0;font-size:var(--s);color:var(--mute)}
 
-/* proof */
-.proof{list-style:none;display:flex;flex-wrap:wrap;gap:10px 40px;margin:54px 0 0;padding:0;font-size:var(--s);color:#444}
-.proof b{font-weight:400;color:var(--ink)}
+/* proof band */
+.proof{list-style:none;margin:clamp(58px,7vw,88px) 0 0;padding:clamp(26px,3vw,36px) 0 clamp(30px,3.5vw,44px);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}
+.proof li{min-width:0}
+.proof .n{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,86px);line-height:.92;letter-spacing:-.03em}
+.proof .l{display:block;margin-top:12px;font-size:var(--s);color:var(--mute);line-height:1.45;max-width:14em}
+@media (max-width:760px){.proof{grid-template-columns:1fr 1fr;gap:26px 18px}}
 
 /* photo slots */
 .slot{margin:0;border:1px dashed #c9c9c9;display:grid;place-items:center;text-align:center;padding:18px;color:var(--mute);font-size:var(--s);line-height:1.6}
@@ -169,11 +172,10 @@ a{color:inherit;text-decoration:none}
   </section>
 
   <ul class="proof">
-    <li class="r" style="--d:.65s"><b>1</b> person on growth</li>
-    <li class="r" style="--d:.72s"><b>20+</b> sequences live in the crm</li>
-    <li class="r" style="--d:.79s"><b>6</b> departments to speak to</li>
-    <li class="r" style="--d:.86s"><b>11,408</b> on linkedin, mostly gtm and fashion</li>
-    <li class="r" style="--d:.93s"><b>5</b> languages</li>
+    <li class="r" style="--d:.65s"><span class="n">1</span><span class="l">person on growth, brand, pr and community</span></li>
+    <li class="r" style="--d:.73s"><span class="n">20+</span><span class="l">sequences live in the crm, run by the sales team</span></li>
+    <li class="r" style="--d:.81s"><span class="n">6</span><span class="l">departments the playbook speaks to</span></li>
+    <li class="r" style="--d:.89s"><span class="n">11,408</span><span class="l">on linkedin, mostly gtm and fashion</span></li>
   </ul>
 
   <!-- FIGURE 1 -->
