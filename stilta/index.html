@@ -60,8 +60,14 @@ a{color:inherit;text-decoration:none}
 .shot-tall .slot{aspect-ratio:4/5}
 .photo img{display:block;width:100%;height:auto}
 .photo figcaption{margin-top:12px;font-size:var(--s);color:var(--mute)}
-.closing{display:flex;flex-wrap:wrap;align-items:flex-end;gap:36px;margin-top:clamp(70px,9vw,110px)}
-.closing .txt{flex:1 1 300px;font-size:var(--s);color:#444;max-width:30em}
+.closing{margin-top:clamp(70px,9vw,110px)}
+.closing .txt{font-size:var(--s);color:#444;max-width:30em;margin:26px 0 0}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:760px}
+.strip figure{margin:0}
+.strip img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.strip .slot{aspect-ratio:4/5}
+.strip figcaption{margin-top:10px;font-size:var(--s);color:var(--mute);line-height:1.5}
+@media (max-width:560px){.strip{grid-template-columns:1fr 1fr}.strip figure:last-child{grid-column:1 / -1;max-width:50%}}
 
 /* closing wordmark, drifting */
 .drift{overflow:hidden;border-top:1px solid var(--line);margin-top:clamp(40px,6vw,70px);padding-block:clamp(14px,2vw,22px) clamp(26px,3vw,40px)}
@@ -298,9 +304,19 @@ a{color:inherit;text-decoration:none}
   </section>
 
   <div class="closing">
-    <figure class="photo shot-tall r" style="margin:0">
-      <div class="slot"><span><b>image 2 · portrait 4:5</b>toi, simplement.<br>pas une photo de soirée,<br>plutôt en train de bosser ou en extérieur.<br>1200 px de large au minimum.</span></div>
-    </figure>
+    <div class="strip r">
+      <figure>
+        <img src="/stilta/salzburg.jpg" alt="A Salzburg Global session">
+        <figcaption>salzburg global, 2026. fellow, one of twenty eight from over four hundred applications.</figcaption>
+      </figure>
+      <figure>
+        <img src="/stilta/water.jpg" alt="A panel at the World Water Forum">
+        <figcaption>world water forum, 2024. delegate for france. rooms i was in before fashion.</figcaption>
+      </figure>
+      <figure>
+        <div class="slot"><span><b>portrait 4:5</b>toi, simplement.<br>pas en soirée.<br>1200 px minimum.</span></div>
+      </figure>
+    </div>
     <p class="txt r" style="--d:.1s">four engineers, one person who owns the rest. that's the job as i read it, and it's the one i've been doing for a year.</p>
   </div>
 
