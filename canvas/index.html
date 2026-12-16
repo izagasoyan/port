@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iza Gasoyan — the year, in orbit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --ink:#0d0d0d; --mute:#8a8a8a; --line:#e6e6e6;
+  --sans:'Geist',system-ui,sans-serif; --serif:'Instrument Serif',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--paper); color:var(--ink); font-family:var(--sans); font-weight:300;
+  overflow:hidden; -webkit-font-smoothing:antialiased;
+}
+
+/* chrome */
+.bar{
+  position:fixed; inset:0 0 auto 0; z-index:30;
+  display:flex; justify-content:space-between; align-items:baseline;
+  padding:22px 28px; font-size:12px; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--mute); pointer-events:none;
+}
+.bar b{font-weight:400; color:var(--ink); letter-spacing:.06em}
+.hint{
+  position:fixed; left:0; right:0; bottom:26px; z-index:30; text-align:center;
+  font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute);
+  pointer-events:none; transition:opacity .5s ease;
+}
+.hint.gone{opacity:0}
+
+/* stage */
+#stage{position:fixed; inset:0; perspective:1200px; cursor:grab; touch-action:none}
+#stage.drag{cursor:grabbing}
+#orbit{position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d}
+
+.tile{
+  position:absolute; transform-style:preserve-3d;
+  margin-left:-110px; margin-top:-82px; width:220px;
+  will-change:transform,opacity;
+}
+.tile img{
+  display:block; width:100%; height:auto; background:#f2f2f2;
+  box-shadow:0 1px 0 rgba(0,0,0,.08), 0 18px 40px rgba(0,0,0,.10);
+}
+.tile .cap{
+  margin-top:9px; font-size:11px; line-height:1.45; color:var(--mute);
+  opacity:0; transition:opacity .25s ease;
+}
+.tile:hover .cap{opacity:1}
+.tile:hover img{box-shadow:0 1px 0 rgba(0,0,0,.12), 0 26px 60px rgba(0,0,0,.18)}
+
+/* detail */
+#detail{
+  position:fixed; inset:0; z-index:40; background:rgba(255,255,255,.96);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:20px; padding:48px; opacity:0; pointer-events:none; transition:opacity .3s ease;
+}
+#detail.on{opacity:1; pointer-events:auto}
+#detail img{max-width:min(900px,86vw); max-height:68vh; box-shadow:0 30px 80px rgba(0,0,0,.18)}
+#detail .meta{max-width:560px; text-align:center}
+#detail .t{font-family:var(--serif); font-size:28px; line-height:1.2}
+#detail .s{margin-top:8px; font-size:13px; color:var(--mute); line-height:1.6}
+#detail .x{
+  position:absolute; top:24px; right:28px; font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--mute); background:none; border:0;
+  font-family:var(--sans); cursor:pointer;
+}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span><b>iza gasoyan</b></span>
+  <span>2026, in orbit</span>
+</div>
+
+<div id="stage"><div id="orbit"></div></div>
+
+<p class="hint" id="hint">drag to rotate · scroll to zoom · click to open</p>
+
+<div id="detail">
+  <button class="x" id="close">close</button>
+  <img id="dimg" alt="">
+  <div class="meta"><div class="t" id="dt"></div><div class="s" id="ds"></div></div>
+</div>
+
+<script>
+const ITEMS=[
+ {f:'sfw-interview.jpg',      t:'on the record, in spanish',   s:'sustainable fashion way, madrid. four months after joining the sector.'},
+ {f:'salzburg-library.jpg',   t:'salzburg global',             s:'cohort 5. twenty-eight people out of four hundred applications.'},
+ {f:'clay-madrid-launch.jpg', t:'clay, madrid launch',         s:'the kind of room where the next conversation starts.'},
+ {f:'clay-crowd.jpg',         t:'a full room',                 s:'madrid. people who did not know the company yet.'},
+ {f:'boutique-laptop.jpg',    t:'working out of a shop floor', s:'where the customers actually are.'},
+ {f:'airport-laptop.jpg',     t:'between two cities',          s:'most of the playbook was written like this.'},
+ {f:'madrid-street.jpg',      t:'madrid',                      s:'home base, for now.'},
+ {f:'winebar-trio-a.jpg',     t:'community, small format',     s:'the part of growth that does not show up in a dashboard.'},
+ {f:'winebar-trio-b.jpg',     t:'the same evening',            s:'madrid.'},
+ {f:'salon-rouge.jpg',        t:'off duty',                    s:'.'},
+ {f:'pilates-madrid.jpg',     t:'madrid, morning',             s:'.'},
+ {f:'keep-thinking-cap.jpg',  t:'keep thinking',               s:'.'}
+];
+
+const orbit=document.getElementById('orbit'), stage=document.getElementById('stage');
+const R=560;
+const tiles=ITEMS.map((it,i)=>{
+  // fibonacci sphere
+  const n=ITEMS.length, off=2/n, inc=Math.PI*(3-Math.sqrt(5));
+  const y=i*off-1+off/2, r=Math.sqrt(Math.max(0,1-y*y)), phi=i*inc;
+  const p={x:Math.cos(phi)*r*R, y:y*R*0.72, z:Math.sin(phi)*r*R};
+  const el=document.createElement('div'); el.className='tile';
+  el.innerHTML='<img src="/img/'+it.f+'" alt="'+it.t+'" draggable="false"><div class="cap">'+it.t+'</div>';
+  el.addEventListener('click',e=>{ if(moved) return; open(it); });
+  orbit.appendChild(el);
+  return {el,p};
+});
+
+let rx=-8, ry=18, vx=0, vy=0, zoom=-120;
+let down=false, lx=0, ly=0, moved=false;
+
+stage.addEventListener('pointerdown',e=>{
+  down=true; moved=false; lx=e.clientX; ly=e.clientY; vx=vy=0;
+  stage.classList.add('drag'); stage.setPointerCapture(e.pointerId);
+  document.getElementById('hint').classList.add('gone');
+});
+stage.addEventListener('pointermove',e=>{
+  if(!down) return;
+  const dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+  if(Math.abs(dx)+Math.abs(dy)>3) moved=true;
+  vx=dx*0.18; vy=dy*0.18; ry+=vx; rx-=vy;
+});
+const up=()=>{down=false; stage.classList.remove('drag')};
+stage.addEventListener('pointerup',up); stage.addEventListener('pointercancel',up);
+
+stage.addEventListener('wheel',e=>{
+  e.preventDefault();
+  zoom=Math.max(-520,Math.min(420,zoom-e.deltaY*0.6));
+  document.getElementById('hint').classList.add('gone');
+},{passive:false});
+
+const d2r=Math.PI/180;
+function frame(){
+  if(!down){ ry+=vx; rx-=vy; vx*=0.94; vy*=0.94; }
+  rx=Math.max(-72,Math.min(72,rx));
+  orbit.style.transform='translateZ('+zoom+'px) rotateX('+rx+'deg) rotateY('+ry+'deg)';
+  const ca=Math.cos(rx*d2r), sa=Math.sin(rx*d2r), cb=Math.cos(ry*d2r), sb=Math.sin(ry*d2r);
+  for(const t of tiles){
+    const {x,y,z}=t.p;
+    const z1=-x*sb+z*cb, y1=y;
+    const zw=y1*sa+z1*ca;                      // depth after rotation
+    const k=(zw+R)/(2*R);                      // 0 back … 1 front
+    t.el.style.opacity=(0.30+0.70*k).toFixed(3);
+    t.el.style.zIndex=Math.round(zw);
+    t.el.style.transform='translate3d('+x+'px,'+y+'px,'+z+'px) rotateY('+(-ry)+'deg) rotateX('+(-rx)+'deg) scale('+(0.80+0.30*k).toFixed(3)+')';
+  }
+  requestAnimationFrame(frame);
+}
+frame();
+
+const det=document.getElementById('detail');
+function open(it){
+  document.getElementById('dimg').src='/img/'+it.f;
+  document.getElementById('dt').textContent=it.t;
+  document.getElementById('ds').textContent=it.s==='.'?'':it.s;
+  det.classList.add('on');
+}
+document.getElementById('close').onclick=()=>det.classList.remove('on');
+det.addEventListener('click',e=>{ if(e.target===det) det.classList.remove('on') });
+addEventListener('keydown',e=>{ if(e.key==='Escape') det.classList.remove('on') });
+</script>
+</body>
+</html>
