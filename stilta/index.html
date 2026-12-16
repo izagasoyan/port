@@ -44,7 +44,7 @@ a{color:inherit;text-decoration:none}
 .hero{padding-block:0;max-width:19em}
 @media (max-width:900px){.top{grid-template-columns:minmax(0,1fr);padding-block:clamp(70px,13vw,140px) 0}}
 .hero .k{margin:0;font-size:var(--s);color:var(--mute)}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.6vw,88px);line-height:1;letter-spacing:-.025em;margin:18px 0 0;text-wrap:balance}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.6vw,88px);line-height:1;letter-spacing:-.025em;margin:0;text-wrap:balance}
 .hero h1 em{font-style:italic}
 .hero .sub{margin:24px 0 0;font-size:var(--b);max-width:24em}
 .hero .loc{margin:8px 0 0;font-size:var(--s);color:var(--mute)}
@@ -182,6 +182,7 @@ a{color:inherit;text-decoration:none}
 .read{margin-top:clamp(70px,9vw,110px)}
 .read .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:var(--s);color:var(--mute);margin:0 0 26px}
 .read h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.2vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;max-width:17em}
+.read h2{margin-top:0}
 .read .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:40px;border-top:1px solid var(--ink);padding-top:22px}
 .read .two h3{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.3vw,27px);line-height:1.15;margin:0 0 10px}
 .read .two p{margin:0;font-size:var(--b);max-width:26em}
@@ -201,15 +202,12 @@ a{color:inherit;text-decoration:none}
 
   <div class="top">
   <section class="hero">
-    <p class="k r" style="--d:.2s">growth associate</p>
     <h1 class="r" style="--d:.3s">i own everything <em>around</em> the sale.</h1>
     <p class="sub r" style="--d:.45s">growth, brand, pr and community at lumoo, where we sell ai to a profession that doesn't trust it. one person, no budget.</p>
     <p class="sub r" style="--d:.55s">there was no playbook when i arrived. i taught myself the sector and wrote one.</p>
-    <p class="loc r" style="--d:.65s">madrid today. ready to move to stockholm.</p>
   </section>
 
   <section class="orb">
-    <div class="cap r"><span>fig. 1 — the year, in orbit</span><span>drag to rotate, click a frame</span></div>
     <div class="orb-stage" id="orbStage">
       <div class="orb-ring" id="orbRing"></div>
       <p class="orb-hint" id="orbHint">drag me</p>
@@ -227,7 +225,6 @@ a{color:inherit;text-decoration:none}
 
   <!-- FIGURE 1 -->
   <figure class="fig" id="f1" style="margin:0">
-    <figcaption><span>fig. 2 — the playbook i wrote</span><span>six departments, one motion, six sequences</span></figcaption>
     <svg viewBox="0 0 1000 300" role="img" aria-label="Six departments converge into one go to market motion that runs through six stages, from reach to expand.">
       <g class="branch">
         <text class="lab" style="--d:.15s" x="0" y="26">design</text>
@@ -326,7 +323,6 @@ a{color:inherit;text-decoration:none}
 
   <!-- FIGURE 2 -->
   <section class="tl" id="tl">
-    <div class="cap r"><span>fig. 3 — five months, picked one at a time</span><span>click a moment</span></div>
     <div class="tl-track r" style="--d:.1s">
       <div class="tl-dots" role="tablist" aria-label="Moments">
         <button class="tl-dot" role="tab" aria-selected="true" data-i="0"><span class="d"></span><span class="m">aug</span></button>
@@ -343,7 +339,6 @@ a{color:inherit;text-decoration:none}
   </section>
 
   <section class="read">
-    <div class="cap r"><span>a read on your market</span><span>from the outside, before day one</span></div>
     <h2 class="r" style="--d:.08s">roche and an ip firm buy the same product for opposite reasons.</h2>
     <div class="two">
       <div class="r" style="--d:.14s">
