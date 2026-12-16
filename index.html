@@ -57,6 +57,68 @@
 
   .wrap{ max-width: 1400px; margin: 0 auto; padding: 0 60px; }
 
+
+  /* ---------- ORBIT ---------- */
+  .orbit-sec{ position:relative; padding: 10px 0 90px; }
+  .orbit-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding: 0 60px 18px; font-size:12px; color:var(--ink-dim);
+  }
+  .orbit-stage{
+    position:relative; height: 78vh; min-height:480px;
+    perspective: 1500px; cursor:grab; touch-action:pan-y;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .orbit-stage.drag{ cursor:grabbing; }
+  .orbit-stage.live{ touch-action:none; }
+  #orbit{ position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; }
+  .o-tile{
+    position:absolute; transform-style:preserve-3d;
+    margin-left:-84px; margin-top:-63px; width:168px;
+    will-change:transform,opacity;
+  }
+  .o-tile img{
+    display:block; width:100%; height:auto; background:#1a1a19;
+    border:1px solid rgba(237,237,234,0.10);
+    box-shadow:0 20px 48px rgba(0,0,0,.55);
+  }
+  .o-tile .o-cap{
+    margin-top:8px; font-family:'IBM Plex Mono',monospace; font-size:10px;
+    letter-spacing:.05em; text-transform:uppercase; color:var(--ink-faint);
+    opacity:0; transition:opacity .25s ease;
+  }
+  .o-tile:hover .o-cap{ opacity:1; color:var(--ink-dim); }
+  .orbit-hint{
+    position:absolute; left:0; right:0; bottom:18px; text-align:center;
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--ink-faint); pointer-events:none;
+    transition:opacity .4s ease;
+  }
+  .orbit-hint.gone{ opacity:0; }
+
+  #o-detail{
+    position:fixed; inset:0; z-index:80; background:rgba(10,10,10,.93);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:22px; padding:48px; opacity:0; pointer-events:none; transition:opacity .28s ease;
+  }
+  #o-detail.on{ opacity:1; pointer-events:auto; }
+  #o-detail img{ max-width:min(880px,86vw); max-height:66vh; border:1px solid var(--line); }
+  #o-detail .o-t{ font-family:'Space Grotesk',sans-serif; font-size:26px; letter-spacing:-0.02em; text-align:center; }
+  #o-detail .o-s{ margin-top:8px; font-size:14px; color:var(--ink-dim); text-align:center; max-width:560px; }
+  #o-detail .o-x{
+    position:absolute; top:28px; right:60px; background:none; border:0; cursor:pointer;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--ink-dim);
+  }
+  @media (max-width:860px){
+    .orbit-head{ padding-left:24px; padding-right:24px; }
+    .orbit-stage{ height:62vh; }
+    .o-tile{ width:120px; margin-left:-60px; margin-top:-45px; }
+    #o-detail .o-x{ right:24px; }
+  }
+
   /* ---------- TOP NAV ---------- */
   .topnav{
     position: sticky; top:0; z-index:50;
@@ -414,6 +476,25 @@
       <div class="t-row"><span class="t-year">2023</span><span class="t-name">flint global</span><span class="t-role">european affairs intern</span></div>
     </div>
   </div>
+</div>
+
+
+<!-- ============ ORBIT ============ -->
+<section class="orbit-sec">
+  <div class="orbit-head mono">
+    <span>the year, in orbit</span>
+    <span>2026</span>
+  </div>
+  <div class="orbit-stage" id="orbit-stage">
+    <div id="orbit"></div>
+    <p class="orbit-hint" id="orbit-hint">drag to rotate · click a frame to open</p>
+  </div>
+</section>
+
+<div id="o-detail">
+  <button class="o-x mono" id="o-close">close</button>
+  <img id="o-img" alt="">
+  <div><div class="o-t" id="o-t"></div><div class="o-s" id="o-s"></div></div>
 </div>
 
 <!-- ============ 01 PROJECTS ============ -->
@@ -879,6 +960,93 @@
     });
   }
 
+</script>
+
+
+<script>
+(function(){
+  var ITEMS=[
+   {f:'sfw-interview.jpg',      t:'on the record, in spanish',   s:'sustainable fashion way, madrid.'},
+   {f:'salzburg-library.jpg',   t:'salzburg global',             s:'cohort 5, twenty-eight of four hundred.'},
+   {f:'clay-madrid-launch.jpg', t:'clay, madrid launch',         s:''},
+   {f:'clay-crowd.jpg',         t:'a full room',                 s:'madrid.'},
+   {f:'boutique-laptop.jpg',    t:'working from a shop floor',   s:''},
+   {f:'airport-laptop.jpg',     t:'between two cities',          s:''},
+   {f:'madrid-street.jpg',      t:'madrid',                      s:''},
+   {f:'winebar-trio-a.jpg',     t:'community, small format',     s:''},
+   {f:'winebar-trio-b.jpg',     t:'the same evening',            s:''},
+   {f:'salon-rouge.jpg',        t:'off duty',                    s:''},
+   {f:'pilates-madrid.jpg',     t:'madrid, morning',             s:''},
+   {f:'keep-thinking-cap.jpg',  t:'keep thinking',               s:''}
+  ];
+  var orbit=document.getElementById('orbit'), stage=document.getElementById('orbit-stage');
+  if(!orbit||!stage) return;
+  var R=430, n=ITEMS.length, inc=Math.PI*(3-Math.sqrt(5)), off=2/n;
+  var tiles=ITEMS.map(function(it,i){
+    var y=i*off-1+off/2, r=Math.sqrt(Math.max(0,1-y*y)), phi=i*inc;
+    var p={x:Math.cos(phi)*r*R, y:y*R*0.78, z:Math.sin(phi)*r*R};
+    var el=document.createElement('div'); el.className='o-tile';
+    el.innerHTML='<img src="/img/'+it.f+'" alt="'+it.t+'" loading="lazy" draggable="false"><div class="o-cap">'+it.t+'</div>';
+    el.addEventListener('click',function(){ if(moved) return; openIt(it); });
+    orbit.appendChild(el);
+    return {el:el,p:p};
+  });
+
+  var rx=-8, ry=18, vx=0, vy=0, zoom=-260, down=false, lx=0, ly=0, moved=false, live=false;
+  var hint=document.getElementById('orbit-hint');
+
+  stage.addEventListener('pointerdown',function(e){
+    down=true; moved=false; lx=e.clientX; ly=e.clientY; vx=vy=0;
+    stage.classList.add('drag'); stage.setPointerCapture(e.pointerId);
+    if(!live){ live=true; stage.classList.add('live'); hint.textContent='scroll to zoom · drag to rotate'; }
+    setTimeout(function(){ hint.classList.add('gone'); }, 1400);
+  });
+  stage.addEventListener('pointermove',function(e){
+    if(!down) return;
+    var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+    if(Math.abs(dx)+Math.abs(dy)>3) moved=true;
+    vx=dx*0.18; vy=dy*0.18; ry+=vx; rx-=vy;
+  });
+  function up(){ down=false; stage.classList.remove('drag'); }
+  stage.addEventListener('pointerup',up); stage.addEventListener('pointercancel',up);
+
+  stage.addEventListener('wheel',function(e){
+    if(!live) return;                 /* page scrolls normally until you grab it */
+    e.preventDefault();
+    zoom=Math.max(-620,Math.min(320,zoom-e.deltaY*0.5));
+  },{passive:false});
+
+  var D=Math.PI/180;
+  function frame(){
+    if(!down){ ry+=vx; rx-=vy; vx*=0.94; vy*=0.94; }
+    if(!down && Math.abs(vx)<0.01 && Math.abs(vy)<0.01) ry+=0.035;   /* slow idle drift */
+    rx=Math.max(-70,Math.min(70,rx));
+    orbit.style.transform='translateZ('+zoom+'px) rotateX('+rx+'deg) rotateY('+ry+'deg)';
+    var ca=Math.cos(rx*D), sa=Math.sin(rx*D), cb=Math.cos(ry*D), sb=Math.sin(ry*D);
+    for(var i=0;i<tiles.length;i++){
+      var t=tiles[i], x=t.p.x, y=t.p.y, z=t.p.z;
+      var z1=-x*sb+z*cb;
+      var zw=y*sa+z1*ca;
+      var k=(zw+R)/(2*R);
+      t.el.style.opacity=(0.22+0.78*k).toFixed(3);
+      t.el.style.zIndex=Math.round(zw);
+      t.el.style.transform='translate3d('+x+'px,'+y+'px,'+z+'px) rotateY('+(-ry)+'deg) rotateX('+(-rx)+'deg) scale('+(0.78+0.32*k).toFixed(3)+')';
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+
+  var det=document.getElementById('o-detail');
+  function openIt(it){
+    document.getElementById('o-img').src='/img/'+it.f;
+    document.getElementById('o-t').textContent=it.t;
+    document.getElementById('o-s').textContent=it.s;
+    det.classList.add('on');
+  }
+  document.getElementById('o-close').onclick=function(){ det.classList.remove('on'); };
+  det.addEventListener('click',function(e){ if(e.target===det) det.classList.remove('on'); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape') det.classList.remove('on'); });
+})();
 </script>
 
 </body>
