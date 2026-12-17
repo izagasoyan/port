@@ -191,6 +191,14 @@ a{color:inherit;text-decoration:none}
 @media (max-width:760px){.read .two{grid-template-columns:minmax(0,1fr);gap:32px}}
 
 </style>
+<style id="motion-css">
+.mo li>*{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.1,1)}
+.mo li.in>*{opacity:1;transform:none}
+.mo li.in .did{transition-delay:.12s}
+.mo li.in .tail{transition-delay:.26s}
+.mo .hr.soft{transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
+.mo .hr.soft.in{transform:scaleX(1)}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -202,7 +210,7 @@ a{color:inherit;text-decoration:none}
 
   <div class="top">
   <section class="hero">
-    <h1 class="r" style="--d:.3s">love creating the right conditions to sale products</h1>
+    <h1 class="r" style="--d:.3s">love creating the right conditions to sell products</h1>
     <p class="sub r" style="--d:.45s">growth, brand, pr and community at lumoo, where we sell ai to a profession that doesn't trust it. one person, no budget.</p>
     <p class="sub r" style="--d:.55s">there was no playbook when i arrived. i taught myself the sector and wrote one.</p>
   </section>
@@ -271,49 +279,38 @@ a{color:inherit;text-decoration:none}
   </figure>
 
   <section class="sec">
-    <h2 class="r">your list, and mine</h2>
+    <h2 class="r">what i do</h2>
     <div class="hr"></div>
     <ul class="rows">
 
       <li>
-        <span class="ask r">working through strategic decisions with the founding team</span>
-        <p class="did r" style="--d:.08s">i wrote the go to market playbook the sales team works from</p>
-        <p class="tail r" style="--d:.14s">icp, buying committee, six personas, six sequences.</p>
+        <span class="ask r">go to market from zero</span>
+        <p class="did r" style="--d:.08s">i built the playbook and the sequences by department and stage</p>
+        <p class="tail r" style="--d:.14s">the sales team runs them from the crm.</p>
       </li>
       <div class="hr soft"></div>
-
       <li>
-        <span class="ask r">preparing the numbers and the story for board meetings</span>
-        <p class="did r" style="--d:.08s">i pitched the company to investors with forty minutes' notice</p>
-        <p class="tail r" style="--d:.14s">our ceo couldn't make it. i built the deck and went.</p>
+        <span class="ask r">getting people to answer</span>
+        <p class="did r" style="--d:.08s">i ran the feedback and event outreach around our launches</p>
+        <p class="tail r" style="--d:.14s">111 people contacted, 31 replied, 28 of them positively.</p>
       </li>
       <div class="hr soft"></div>
-
       <li>
-        <span class="ask r">turning customer wins into stories the market talks about</span>
-        <p class="did r" style="--d:.08s">i built the line that runs from a happy customer to public proof</p>
+        <span class="ask r">filling rooms in new cities</span>
+        <p class="did r" style="--d:.08s">madrid, barcelona, stockholm, paris</p>
+        <p class="tail r" style="--d:.14s">the best meeting we got this quarter came from being in a building, not from a sequence.</p>
+      </li>
+      <div class="hr soft"></div>
+      <li>
+        <span class="ask r">turning customers into proof</span>
+        <p class="did r" style="--d:.08s">i built the line from a happy customer to public proof</p>
         <p class="tail r" style="--d:.14s">consent, interview, case study, and a weekly live series.</p>
       </li>
       <div class="hr soft"></div>
-
       <li>
-        <span class="ask r">shaping how new customers get started, and how new hires hit the ground running</span>
-        <p class="did r" style="--d:.08s">i hired our design interns and wrote the brand book they work from</p>
-        <p class="tail r" style="--d:.14s">a backlog with owners and targets, from week one.</p>
-      </li>
-      <div class="hr soft"></div>
-
-      <li>
-        <span class="ask r">fixing what keeps breaking, and handing the repetitive parts to agents</span>
-        <p class="did r" style="--d:.08s">the playbook doesn't sit in a document, it runs</p>
-        <p class="tail r" style="--d:.14s">twenty-plus sequences, split by department, operated without me.</p>
-      </li>
-      <div class="hr soft"></div>
-
-      <li>
-        <span class="ask r">not on your list, but you'll need it in a new market</span>
-        <p class="did r" style="--d:.08s">i can fill a room in a city where nobody knows the company yet</p>
-        <p class="tail r" style="--d:.14s">madrid, barcelona, stockholm, paris. the best meeting we got this quarter came from being in a building, not from a sequence.</p>
+        <span class="ask r">when it counts</span>
+        <p class="did r" style="--d:.08s">i pitched the company to investors with forty minutes' notice</p>
+        <p class="tail r" style="--d:.14s">our ceo couldn't make it. i built the deck and went.</p>
       </li>
       <div class="hr soft"></div>
 
@@ -362,7 +359,7 @@ a{color:inherit;text-decoration:none}
   </section>
 
   <div class="closing">
-    <p class="txt r" style="--d:.1s">four engineers, one person who owns the rest. that's the job as i read it, and it's the one i've been doing for a year.</p>
+    <p class="txt r" style="--d:.1s">four engineers, one person who owns the rest. that's the job as i read it, and it's the one i've been doing since august.</p>
   </div>
 
   <div class="hr soft" style="margin-top:clamp(70px,9vw,110px)"></div>
@@ -474,5 +471,31 @@ a{color:inherit;text-decoration:none}
 })();
 </script>
 
+<script id="motion-js">
+(function(){
+  var list=document.querySelector('ul.rows');
+  if(!list||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  list.querySelectorAll('.r').forEach(function(e){e.classList.remove('r')});
+  list.classList.add('mo');
+  function count(el){
+    var full=el.textContent,t0=null;
+    if(!/^\d+ people/.test(full))return;
+    requestAnimationFrame(function step(t){
+      t0=t0||t;var k=Math.min((t-t0)/1400,1),e=1-Math.pow(1-k,3);
+      el.textContent=full.replace(/\d+/g,function(n){return Math.round(n*e)});
+      if(k<1)requestAnimationFrame(step);
+    });
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(x){
+      if(!x.isIntersecting)return;
+      io.unobserve(x.target);x.target.classList.add('in');
+      var t=x.target.querySelector('.tail');if(t)count(t);
+      var n=x.target.nextElementSibling;if(n&&n.classList.contains('hr'))n.classList.add('in');
+    });
+  },{rootMargin:'0px 0px -15% 0px'});
+  list.querySelectorAll('li').forEach(function(li){io.observe(li)});
+})();
+</script>
 </body>
 </html>
