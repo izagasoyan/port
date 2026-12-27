@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>iza gasoyan, work</title>
+<meta name="description" content="go to market, communities and brand, for companies entering a new market. based in madrid.">
+<meta property="og:title" content="iza gasoyan">
+<meta property="og:description" content="love creating the right conditions to sell products.">
+<meta property="og:image" content="https://izagasoyan.vercel.app/stilta/salzburg.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Geist:wght@300;400;500&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --paper:#ffffff;
+  --ink:#0d0d0d;
+  --mute:#8a8a8a;
+  --line:#e6e6e6;
+  --sans:Geist,"Helvetica Neue",Arial,sans-serif;
+  --serif:'Geist',system-ui,sans-serif;
+  --hand:'Geist',system-ui,sans-serif;
+  --s:13px; --b:15px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{background:var(--paper);color:var(--ink)}
+body{margin:0;font-family:var(--sans);font-size:var(--b);line-height:1.5;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(24px,env(safe-area-inset-left,0px))}
+.mute{color:var(--mute)}
+
+/* motion primitives */
+.r{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+.r.in{opacity:1;transform:none}
+.hr{height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease) var(--d,0s)}
+.hr.in{transform:scaleX(1)}
+.hr.soft{background:var(--line)}
+
+/* bar */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:calc(26px + env(safe-area-inset-top,0px));font-size:var(--s)}
+.mark{font-family:var(--hand);font-size:clamp(30px,3vw,38px);line-height:1}
+
+/* hero */
+.top{display:grid;grid-template-columns:minmax(0,19em) minmax(0,1fr);gap:clamp(20px,3.5vw,56px);align-items:center;padding-block:clamp(70px,11vw,130px) 0}
+.hero{padding-block:0;max-width:19em}
+@media (max-width:900px){.top{grid-template-columns:minmax(0,1fr);padding-block:clamp(70px,13vw,140px) 0}}
+.hero .k{margin:0;font-size:var(--s);color:var(--mute)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.6vw,88px);line-height:1;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.hero h1 em{font-style:italic}
+.hero .sub{margin:24px 0 0;font-size:var(--b);max-width:24em}
+.hero .loc{margin:8px 0 0;font-size:var(--s);color:var(--mute)}
+
+/* proof band */
+.proof{list-style:none;margin:clamp(58px,7vw,88px) 0 0;padding:clamp(26px,3vw,36px) 0 clamp(30px,3.5vw,44px);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}
+.proof li{min-width:0}
+.proof .n{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,86px);line-height:.92;letter-spacing:-.03em}
+.proof .l{display:block;margin-top:12px;font-size:var(--s);color:var(--mute);line-height:1.45;max-width:14em}
+@media (max-width:760px){.proof{grid-template-columns:1fr 1fr;gap:26px 18px}}
+
+/* photo slots */
+.slot{margin:0;border:1px dashed #c9c9c9;display:grid;place-items:center;text-align:center;padding:18px;color:var(--mute);font-size:var(--s);line-height:1.6}
+.slot b{display:block;color:var(--ink);font-weight:400;margin-bottom:6px}
+.shot-wide{margin:clamp(66px,8vw,100px) 0 0;max-width:640px}
+.shot-wide .slot{aspect-ratio:3/2}
+.shot-tall{max-width:260px}
+.shot-tall .slot{aspect-ratio:4/5}
+.photo img{display:block;width:100%;height:auto}
+.photo figcaption{margin-top:12px;font-size:var(--s);color:var(--mute)}
+.closing{margin-top:clamp(70px,9vw,110px)}
+.closing .txt{font-size:var(--s);color:#444;max-width:30em;margin:26px 0 0}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:760px}
+.strip figure{margin:0}
+.strip img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.strip .slot{aspect-ratio:4/5}
+.strip figcaption{margin-top:10px;font-size:var(--s);color:var(--mute);line-height:1.5}
+@media (max-width:560px){.strip{grid-template-columns:1fr 1fr}.strip figure:last-child{grid-column:1 / -1;max-width:50%}}
+
+/* closing wordmark, drifting */
+.drift{overflow:hidden;border-top:1px solid var(--line);margin-top:clamp(40px,6vw,70px);padding-block:clamp(14px,2vw,22px) clamp(26px,3vw,40px)}
+.drift .track{display:flex;width:max-content;white-space:nowrap;animation:drift 42s linear infinite}
+.drift span{font-size:clamp(64px,15vw,230px);font-weight:300;letter-spacing:-.06em;line-height:.85;padding-right:.22em}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* figures */
+.fig{padding-top:clamp(70px,9vw,116px)}
+.fig figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:var(--s);color:var(--mute);margin:0 0 26px}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.fig text{font-family:var(--sans);font-size:15px;fill:var(--mute)}
+.fig text.hi{fill:var(--ink)}
+.fig .stroke{stroke:var(--ink);stroke-width:1;fill:none;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--ease) var(--d,0s)}
+.fig .stroke.thin{stroke:#c9c9c9}
+.in .stroke,.stroke.in{stroke-dashoffset:0}
+.fig .dot{fill:var(--ink);opacity:0;transition:opacity .5s var(--ease) var(--d,0s)}
+.in .dot{opacity:1}
+.fig .lab{opacity:0;transform:translateY(8px);transition:opacity .7s var(--ease) var(--d,0s),transform .7s var(--ease) var(--d,0s)}
+.in .lab{opacity:1;transform:none}
+.cell{fill:none;stroke:#c9c9c9;stroke-width:1;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .45s var(--ease) var(--d,0s)}
+.cell.on{fill:var(--ink);stroke:var(--ink)}
+.in .cell{opacity:1}
+
+/* rows */
+.sec{padding-top:clamp(74px,10vw,124px)}
+.sec h2{font-size:var(--s);color:var(--mute);font-weight:400;margin:0 0 22px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px 40px;padding-block:26px;align-items:baseline}
+.rows .ask{font-size:var(--s);color:var(--mute);line-height:1.6}
+.rows .did{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.6vw,33px);line-height:1.12;letter-spacing:-.015em;margin:0;text-wrap:balance;transition:transform .5s var(--ease)}
+.rows li:hover .did{transform:translateX(7px)}
+.rows .tail{grid-column:2;margin:8px 0 0;font-size:var(--s);color:#444}
+
+/* interactive timeline */
+.tl{padding-top:clamp(74px,10vw,124px)}
+.tl .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:var(--s);color:var(--mute);margin:0 0 32px}
+.tl-track{position:relative}
+.tl-track::before{content:"";position:absolute;left:7px;right:7px;top:7px;height:1px;background:var(--line)}
+.tl-dots{position:relative;display:flex;justify-content:space-between;gap:8px}
+.tl-dot{display:flex;flex-direction:column;align-items:flex-start;gap:15px;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit}
+.tl-dot:last-child{align-items:flex-end}
+.tl-dot .d{width:15px;height:15px;border-radius:50%;border:1px solid #c4c4c4;background:var(--paper);transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+.tl-dot .m{font-size:var(--s);color:var(--mute);transition:color .3s var(--ease);white-space:nowrap}
+.tl-dot:hover .d{border-color:var(--ink)}
+.tl-dot[aria-selected="true"] .d{background:var(--ink);border-color:var(--ink);transform:scale(1.18)}
+.tl-dot[aria-selected="true"] .m{color:var(--ink)}
+.tl-panel{margin-top:clamp(36px,4.5vw,56px);min-height:118px}
+.tl-panel h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.6vw,33px);line-height:1.12;letter-spacing:-.015em;margin:0 0 10px;max-width:21em;text-wrap:balance}
+.tl-panel p{margin:0;font-size:var(--s);color:#444;max-width:34em;line-height:1.7}
+.tl-panel h3,.tl-panel p{transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.tl-panel.sw h3,.tl-panel.sw p{opacity:0;transform:translateY(7px)}
+@media (max-width:700px){
+  .tl-dots{flex-direction:column;align-items:flex-start;gap:20px}
+  .tl-dot,.tl-dot:last-child{flex-direction:row;align-items:center;gap:12px}
+  .tl-track::before{left:7px;right:auto;top:7px;bottom:7px;width:1px;height:auto}
+}
+
+/* note */
+.note{padding-top:clamp(74px,10vw,124px);max-width:33em}
+.note h2{font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.6vw,32px);line-height:1.15;margin:0 0 14px}
+.note p{margin:0 0 12px;font-size:var(--s);color:#444;line-height:1.75}
+
+/* end */
+.end{margin-top:clamp(80px,10vw,130px);padding-block:24px 96px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:var(--s)}
+.end a{position:relative}
+.end a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.end a:hover::after{transform:scaleX(1)}
+.end .links{display:flex;flex-wrap:wrap;gap:10px 24px}
+.end .hand{font-family:var(--hand);font-size:26px;line-height:1;color:var(--mute)}
+
+@media (max-width:760px){
+  .rows li{grid-template-columns:1fr;gap:6px}
+  .rows .tail{grid-column:1}
+  .hero{max-width:none}
+  .fig text{font-size:22px}
+  .fig .branch{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .r,.hr,.stroke,.dot,.lab,.cell{transition:none;opacity:1;transform:none;stroke-dashoffset:0}
+  .drift .track{animation:none}
+}
+/* fig. 3 — the orbit */
+.orb{margin-top:0;min-width:0}
+@media (max-width:900px){.orb{margin-top:44px}}
+.orb .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:var(--s);color:var(--mute);margin:0 0 18px}
+.orb-stage{position:relative;height:min(74svh,600px);min-height:400px;perspective:1500px;cursor:grab;touch-action:pan-y;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.orb-stage.drag{cursor:grabbing}
+.orb-stage.live{touch-action:none}
+.orb-ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.orb-t{position:absolute;transform-style:preserve-3d;margin-left:-66px;margin-top:-50px;width:132px;will-change:transform,opacity}
+.orb-t img{display:block;width:100%;height:auto;background:#f2f2f2;box-shadow:0 1px 0 rgba(0,0,0,.07),0 16px 34px -14px rgba(0,0,0,.34)}
+.orb-t .ct{margin-top:8px;font-size:11px;line-height:1.4;color:var(--mute);opacity:0;transition:opacity .22s var(--ease)}
+.orb-t:hover .ct{opacity:1}
+.orb-hint{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:var(--hand);font-size:22px;color:var(--mute);pointer-events:none;transition:opacity .4s var(--ease)}
+.orb-hint.gone{opacity:0}
+#orbD{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:48px 24px;opacity:0;pointer-events:none;transition:opacity .26s var(--ease)}
+#orbD.on{opacity:1;pointer-events:auto}
+#orbD img{max-width:min(860px,88vw);max-height:64svh;box-shadow:0 24px 60px -24px rgba(0,0,0,.45)}
+#orbD .t{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.1;text-align:center}
+#orbD .s{margin-top:8px;font-size:var(--s);color:var(--mute);text-align:center;max-width:44em}
+#orbD .x{position:absolute;top:22px;right:24px;font-size:var(--s);color:var(--mute);background:none;border:0;cursor:pointer;font-family:var(--sans)}
+@media (max-width:820px){.orb-stage{height:54svh}.orb-t{width:108px;margin-left:-54px;margin-top:-41px}}
+
+/* a read on their market */
+.read{margin-top:clamp(70px,9vw,110px)}
+.read .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:var(--s);color:var(--mute);margin:0 0 26px}
+.read h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.2vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;max-width:17em}
+.read h2{margin-top:0}
+.read .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:40px;border-top:1px solid var(--ink);padding-top:22px}
+.read .two h3{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.3vw,27px);line-height:1.15;margin:0 0 10px}
+.read .two p{margin:0;font-size:var(--b);max-width:26em}
+.read .two .w{font-size:var(--s);color:var(--mute);margin-top:10px}
+.read .so{margin-top:38px;font-size:var(--b);max-width:34em}
+@media (max-width:760px){.read .two{grid-template-columns:minmax(0,1fr);gap:32px}}
+
+.wk{padding-top:clamp(70px,11vw,130px)}.wk h1{max-width:12em}.wk .sub{max-width:34em;margin:24px 0 0}.u{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:flex-end}
+.nav a:hover,.go:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#selected h2,#stages h2,#work h2{font-size:clamp(34px,4.6vw,54px);color:var(--ink);margin:0 0 26px;line-height:1.1}
+.st-l{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.st-l li{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.1fr);gap:6px 24px;align-items:baseline;padding-block:16px;border-bottom:1px solid var(--line)}
+.st-l .y{font-size:var(--s);color:var(--mute)}.st-l .w{font-size:clamp(18px,1.9vw,22px);line-height:1.25;letter-spacing:-.02em}.st-l .x{font-size:var(--s);color:#444}
+.go{display:inline-block;margin-top:34px;font-size:clamp(22px,2.6vw,32px);letter-spacing:-.03em;font-weight:500}
+@media(max-width:760px){.st-l li{grid-template-columns:56px minmax(0,1fr)}.st-l .x{grid-column:2}.bar{align-items:flex-start}.nav{gap:4px 16px;max-width:12em}}
+</style>
+<style id="motion-css">
+.mo li>*{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.1,1)}
+.mo li.in>*{opacity:1;transform:none}
+.mo li.in .did{transition-delay:.12s}
+.mo li.in .tail{transition-delay:.26s}
+.mo .hr.soft{transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
+.mo .hr.soft.in{transform:scaleX(1)}
+</style>
+<style>ul.rows .did{font-size:clamp(20px,2vw,24px);line-height:1.3}</style>
+<style id="grow-css">#grow{margin-top:clamp(60px,8vw,100px)}#grow h2{font-family:'Geist',system-ui,sans-serif;font-weight:400;font-size:clamp(34px,4.6vw,54px);margin:0 0 8px}#grow .lead{opacity:.6;font-size:14px;margin:0 0 34px}#grow .lane{display:grid;grid-template-columns:110px repeat(3,1fr);gap:14px;align-items:stretch;margin-bottom:14px;position:relative}#grow .nm{font-family:'Geist',system-ui,sans-serif;font-size:24px;align-self:center}#grow .nm small{display:block;font-family:inherit;font-size:12px;opacity:.55;font-family:system-ui,sans-serif}#grow .st{border:1px solid rgba(0,0,0,.18);border-radius:14px;padding:14px;font-size:14px;background:#fff;opacity:0;transform:translateX(-30px);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.1,1)}#grow.in .st{opacity:1;transform:none}#grow .path{position:relative;margin-top:26px;border-top:1px solid #111;display:flex;justify-content:space-between;padding-top:14px;font-size:14px}#grow .path i{position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:#111;animation:run 5s linear infinite}#grow .path i:nth-of-type(2){animation-delay:1.7s}#grow .path i:nth-of-type(3){animation-delay:3.4s}@keyframes run{from{left:0}to{left:calc(100% - 9px)}}#grow .foot{font-size:13px;opacity:.6;margin-top:22px}@media(max-width:700px){#grow .lane{grid-template-columns:1fr}#grow .path{font-size:11px}}@media(prefers-reduced-motion:reduce){#grow .st{opacity:1;transform:none}#grow .path i{display:none}}</style>
+<style id="sig-css">#grow .sig{margin-top:56px}#grow .sig h3{font-family:'Geist',system-ui,sans-serif;font-weight:400;font-size:30px;margin:0 0 18px}#grow .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}#grow .chips span{border:1px solid rgba(0,0,0,.18);border-radius:40px;padding:8px 14px;font-size:13px;animation:pulse 6s ease-in-out infinite}#grow .chips span:nth-child(2){animation-delay:1.5s}#grow .chips span:nth-child(3){animation-delay:3s}#grow .chips span:nth-child(4){animation-delay:4.5s}@keyframes pulse{0%,22%,100%{background:#fff;color:#111}6%,16%{background:#111;color:#fff}}#grow .conv{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}#grow .conv div{border-top:2px solid #111;padding-top:12px;font-size:14px;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .7s}#grow .conv b{display:block;font-family:'Geist',system-ui,sans-serif;font-weight:400;font-size:24px;margin-bottom:4px}#grow.in .conv div{opacity:1;transform:none}@media(max-width:700px){#grow .conv{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){#grow .conv div{opacity:1;transform:none}#grow .chips span{animation:none}}</style>
+<style id="new-css">#grow .win{max-width:460px;margin:30px 0 0;border:1px solid rgba(0,0,0,.14);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.12);animation:float 6s ease-in-out infinite}#grow .win .bar{display:flex;gap:6px;align-items:center;padding:11px 14px;border-bottom:1px solid rgba(0,0,0,.08);font-size:12px;color:#777}#grow .win .bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}#grow .win .bar i:nth-child(2){background:#febc2e}#grow .win .bar i:nth-child(3){background:#28c840}#grow .win .bar span{margin-left:8px}#grow .win .body{padding:18px 20px 20px}#grow .win p{font-family:'Geist',system-ui,sans-serif;font-size:24px;line-height:1.25;margin:0 0 16px}#grow .win .now{font-size:13px;color:#777;display:flex;align-items:center;gap:8px}#grow .win .now b{display:inline-block;background:#111;color:#fff;font-weight:400;border-radius:30px;padding:5px 12px;animation:pop .5s}@keyframes float{50%{transform:translateY(-8px)}}@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#grow .win,#grow .win .now b{animation:none}}</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="bar">
+    <a class="mark r" style="--d:.05s" href="/">iza gasoyan</a>
+    <nav class="nav r" style="--d:.15s"><a href="/">my map</a><a href="#selected">projects</a><a href="#grow">growth</a><a href="#stages">stages</a><a href="#work">work with me</a></nav>
+  </header>
+
+  <section class="wk"><h1 class="r">what i do, and what came out of it.</h1><p class="sub r" style="--d:.1s">go to market, communities and brand, for companies entering a new market or a sector that doesn't know them yet. the story behind it is on <a class="u" href="/">my map</a>.</p></section>
+
+  <h2 class="proof-t">a few numbers</h2>
+  <ul class="proof">
+    <li class="r" style="--d:0.0s"><span class="n">700</span><span class="l">leads sourced in 7 days, 125 qualified, 3 demos booked. a sprint i co ran with pitchless, in madrid</span></li>
+    <li class="r" style="--d:0.1s"><span class="n">11,408</span><span class="l">people on my linkedin, across paris, singapore, madrid, barcelona, stockholm and london</span></li>
+    <li class="r" style="--d:0.2s"><span class="n">5</span><span class="l">languages: french, russian, english, spanish, and armenian to chat</span></li>
+  </ul>
+
+  <section class="sec" id="selected">
+    <h2 class="r big">selected projects</h2>
+    <div class="hr"></div>
+    <ul class="rows">
+      <li><span class="ask r">lumoo · ai for fashion · 2026</span><p class="did r">growth from zero, in a sector i had never worked in.</p><p class="tail r">no playbook when i arrived, so i wrote one. the sales team runs it from the crm today.</p></li>
+      <div class="hr soft"></div>
+      <li><span class="ask r">pitchless · founders community · 2026</span><p class="did r">7 days, one funnel, three demos booked.</p><p class="tail r">700 leads, 125 qualified. co run with the pitchless team in madrid.</p></li>
+      <div class="hr soft"></div>
+      <li><span class="ask r">south summit · startup event · 2026</span><p class="did r">four private forums, one for each crowd.</p><p class="tail r">ai, deeptech, founders and lps. plus international sales and partnerships.</p></li>
+      <div class="hr soft"></div>
+      <li><span class="ask r">nordic ai company · case study · 2026</span><p class="did r">a go to market playbook to enter spain's public sector.</p><p class="tail r">who buys, how they buy, and which partners open the door.</p></li>
+      <div class="hr soft"></div>
+      <li><span class="ask r">market reads · linkedin · 2026</span><p class="did r">kazakhstan, europe's ipo drought, legal ai landing in spain.</p><p class="tail r">i write about markets before they are obvious. up to 6.7k impressions a post.</p></li>
+      <div class="hr soft"></div>
+      <li><span class="ask r">écouture · fashion x tech · co founded</span><p class="did r">a creative lab on sustainable fashion and the startups building it.</p><p class="tail r">scouting funded startups in materials, repair and textiles.</p></li>
+      <div class="hr soft"></div>
+      <li><span class="ask r">sciences po lille x business france · 2024</span><p class="did r">france in indonesia: cooperation, challenges and opportunities.</p><p class="tail r">a market report, from research to recommendations.</p></li>
+      <div class="hr soft"></div>
+    </ul>
+  </section>
+
+  <section id="grow"><h2>how i (partly) see growth</h2><div class="lane"><div class="nm">outbound<small>zero · claude</small></div><div class="st" style="transition-delay:0.00s">find the right companies</div><div class="st" style="transition-delay:0.18s">make something for each one</div><div class="st" style="transition-delay:0.36s">a person checks it, then sends</div></div><div class="lane"><div class="nm">rooms<small>luma · zero</small></div><div class="st" style="transition-delay:0.54s">a webinar or event worth showing up to</div><div class="st" style="transition-delay:0.72s">invite the right people</div><div class="st" style="transition-delay:0.90s">follow up with each of them</div></div><div class="lane"><div class="nm">content<small>linkedin · flodesk · figma</small></div><div class="st" style="transition-delay:1.08s">say the problem clearly</div><div class="st" style="transition-delay:1.26s">post it and send it</div><div class="st" style="transition-delay:1.44s">see who reacts</div></div><div class="path"><i></i><i></i><i></i><span>conversation</span><span>demo</span><span>pilot</span><span>customer</span><span>expand</span></div><div class="sig"><h3>from signal to demo</h3><div class="chips"><span>reacted to a post</span><span>came to a webinar</span><span>answered a message</span><span>the company is hiring or launching</span></div><div class="conv"><div style="transition-delay:1.60s"><b>signal</b>someone shows interest, or a company is visibly changing something</div><div style="transition-delay:1.85s"><b>check</b>is it the right company, and the right person?</div><div style="transition-delay:2.10s"><b>message</b>short, about that signal, sent by a person</div><div style="transition-delay:2.35s"><b>demo</b>built around their problem, with a clear next step</div></div></div><p class="foot">tools i've used: zero, claude, notion, miro, figma, luma, linkedin, flodesk, resend, strawberry.</p><div class="win"><div class="bar"><i></i><i></i><i></i><span>what i'm trying</span></div><div class="body"><p>i love keeping up with new tools as they come out, to make my workflows run better.</p><div class="now">in my stack <b>strawberry</b></div></div></div></section>
+
+
+  <section class="sec" id="stages">
+    <h2 class="r">stages</h2>
+    <ul class="st-l">
+      <li class="r"><span class="y">2026</span><span class="w">salzburg global</span><span class="x">fellow, 1 of 28 from 400+ applications. tech, society and governance in europe.</span></li>
+      <li class="r"><span class="y">2026</span><span class="w">a retail panel in madrid</span><span class="x">on ai, in spanish.</span></li>
+      <li class="r"><span class="y">2024</span><span class="w">global sustainable development congress</span><span class="x">speaker.</span></li>
+      <li class="r"><span class="y">2024</span><span class="w">women's forum for the economy and society</span><span class="x">youth ambassador, singapore.</span></li>
+      <li class="r"><span class="y">2024</span><span class="w">10th world water forum</span><span class="x">delegate for france, indonesia.</span></li>
+      <li class="r"><span class="y">2024</span><span class="w">g20, with ispi</span><span class="x">global ambassador.</span></li>
+      <li class="r"><span class="y">2023</span><span class="w">wil europe annual gathering</span><span class="x">student delegate, rome.</span></li>
+      <li class="r"><span class="y">now</span><span class="w">european youth parliament for water</span><span class="x">eu delegation, since 2024.</span></li>
+      <li class="r"><span class="y">now</span><span class="w">jef europe</span><span class="x">junior trainer, facilitation and moderation.</span></li>
+    </ul>
+  </section>
+
+  <section class="sec" id="work">
+    <h2 class="r">work with me</h2>
+    <div class="hr"></div>
+    <ul class="rows">
+      <li><p class="did r">gtm and growth sessions</p><span class="ask r" style="--d:.08s">for early stage startups, in any sector: who you sell to, how, and what to do before the call.</span></li>
+      <div class="hr soft"></div>
+      <li><p class="did r">entering a new market</p><span class="ask r" style="--d:.08s">for companies opening spain, france or the nordics: the market, the rooms, the right people.</span></li>
+      <div class="hr soft"></div>
+      <li><p class="did r">rooms and spots</p><span class="ask r" style="--d:.08s">the place and the people for an event that feels like you, in madrid, barcelona, paris or stockholm.</span></li>
+      <div class="hr soft"></div>
+      <li><p class="did r">talks and panels</p><span class="ask r" style="--d:.08s">go to market with ai, selling to sectors that don't trust you yet, europe's tech corridors.</span></li>
+      <div class="hr soft"></div>
+    </ul>
+    <a class="go r" href="mailto:gasoyanizabela@gmail.com">write to me →</a>
+  </section>
+
+
+  <!-- FIGURE 2 -->
+
+  <div class="hr soft" style="margin-top:clamp(70px,9vw,110px)"></div>
+  <footer class="last end" style="margin-top:0">
+    <span class="links">
+      <a class="r" href="mailto:gasoyanizabela@gmail.com">gasoyanizabela@gmail.com</a>
+      <a class="r" style="--d:.08s" href="https://www.linkedin.com/in/izabelagasoyan/" target="_blank" rel="noopener">linkedin</a>
+      <a class="r" style="--d:.12s" href="https://gasoyanizabela.substack.com" target="_blank" rel="noopener">substack</a>
+      <a class="r" style="--d:.16s" href="https://www.instagram.com/ecouture.mag/" target="_blank" rel="noopener">écouture, my fashion community</a>
+    </span>
+    <span class="hand r" style="--d:.14s">see you in madrid</span>
+  </footer>
+
+</div>
+
+<div class="drift" aria-hidden="true">
+  <div class="track">
+    <span>iza gasoyan</span><span>iza gasoyan</span><span>iza gasoyan</span><span>iza gasoyan</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  },{rootMargin:"0px 0px -8% 0px",threshold:0});
+  document.querySelectorAll(".r,.hr,.fig").forEach(function(el){ io.observe(el); });
+
+
+})();
+</script>
+
+
+
+<script id="motion-js">
+(function(){
+  var list=document.querySelector('ul.rows');
+  if(!list||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  list.querySelectorAll('.r').forEach(function(e){e.classList.remove('r')});
+  list.classList.add('mo');
+  function count(el){
+    var full=el.textContent,t0=null;
+    if(!/^\d+ people/.test(full))return;
+    requestAnimationFrame(function step(t){
+      t0=t0||t;var k=Math.min((t-t0)/1400,1),e=1-Math.pow(1-k,3);
+      el.textContent=full.replace(/\d+/g,function(n){return Math.round(n*e)});
+      if(k<1)requestAnimationFrame(step);
+    });
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(x){
+      if(!x.isIntersecting)return;
+      io.unobserve(x.target);x.target.classList.add('in');
+      var t=x.target.querySelector('.tail');if(t)count(t);
+      var n=x.target.nextElementSibling;if(n&&n.classList.contains('hr'))n.classList.add('in');
+    });
+  },{rootMargin:'0px 0px -15% 0px'});
+  list.querySelectorAll('li').forEach(function(li){io.observe(li)});
+})();
+</script>
+<script id="rooms-js">
+(function(){
+if(document.getElementById('rooms'))return;
+var V=[
+{f:"pilates-acurio-pitchless",d:"september · madrid",t:"breathe. build. repeat.",k:"pilates, acurio ventures x pitchless",r:"i did: concept · invite list · partners and venue · run of show and follow up",l:"a reformer class for a small, invite only group of founders, with acurio ventures and pitchless. the idea: get founders to meet while doing something, not holding a drink. i took it from the concept and the guest list to the venue, the day itself and the follow up."},
+{f:"gtm-soti-pitchless",d:"15 july · barcelona",t:"selling in the age of ai",k:"gtm night, soti house x pitchless",r:"i did: concept · run of show and follow up",l:"an evening in barcelona on how selling is changing with ai, with soti, the closing circle and pitchless. a full room, talks first and conversations after. i worked on the concept, then on how the night ran and what happened next."},
+{f:"claude-community-barcelona",d:"22 sept · barcelona",t:"designing the ai fashion studio",k:"claude community event, lumoo workshop",r:"i did: concept · invite list · run of show and follow up",l:"a claude community workshop in barcelona, with real garments on the table and lumoo open on the laptop. designers came to try, not to watch, and some posted about it themselves. i shaped the concept and the invite list, ran the flow and followed up."},
+{f:"clay-madrid-launch",d:"madrid",t:"clay, madrid launch",k:"launch evening",r:"i did: concept",l:"clay's launch evening in madrid: name tags, a bar and operators talking to each other. my part was the concept, what kind of evening it should be and feel like."}];
+var st=document.createElement('style');st.id='rooms-css';
+st.textContent='#rooms{margin-top:clamp(70px,9vw,120px)}#rooms h2{font-family:Geist,system-ui,sans-serif;font-weight:400;font-size:clamp(34px,4.6vw,54px);margin:0 0 8px}#rooms .lead{opacity:.55;margin:0 0 34px;font-size:14px}#rooms .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:26px}'+
+'#rooms button.ev{all:unset;align-self:start;grid-column:span 3;cursor:pointer;opacity:0;transform:translateY(30px);transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.1,1)}#rooms button.ev.in{opacity:1;transform:none}#rooms button.ev:focus-visible{outline:2px solid currentColor;outline-offset:4px}'+
+'#rooms .pic{aspect-ratio:4/3;overflow:hidden;background:rgba(127,127,127,.1);display:flex;align-items:center;justify-content:center;font-size:12px;margin-bottom:12px}#rooms .pic img,#roomD .shots img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}#rooms .ev:hover img{transform:scale(1.04)}'+
+'#rooms .dt{font-size:12px;opacity:.55;display:block}#rooms .nm{font-family:Geist,system-ui,sans-serif;font-size:25px;line-height:1.15;display:block;margin:4px 0}#rooms .kd{font-size:13px;display:block}#rooms .ds{font-size:14px;line-height:1.55;display:block;margin:10px 0 8px}'+
+'#roomD{border:0;padding:28px;width:min(860px,92vw);max-height:86vh;background:#fff;color:#111}#roomD::backdrop{background:rgba(0,0,0,.6)}#roomD h3{font-family:Geist,system-ui,sans-serif;font-weight:400;font-size:34px;margin:0 0 6px}#roomD p{font-size:14px;margin:0 0 18px}#roomD .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}#roomD .shots img{aspect-ratio:4/3;height:auto}#roomD form{float:right}#roomD form button{all:unset;cursor:pointer;font-size:13px}'+
+'@media(max-width:800px){#rooms .grid{grid-template-columns:1fr}#rooms button.ev{grid-column:auto}}';
+document.head.appendChild(st);
+var el=document.createElement('section');el.id='rooms';
+el.innerHTML='<h2>rooms i\'ve co organised</h2><p class="lead">open one for the photos.</p><div class="grid">'+V.map(function(v,i){return '<button type="button" class="ev" data-i="'+i+'"><span class="pic"><span>photo to come</span></span><span class="dt">'+v.d+'</span><span class="nm">'+v.t+'</span><span class="kd">'+v.k+'</span></button>'}).join('')+'</div>';
+var before=document.getElementById('stages');before.parentNode.insertBefore(el,before);
+var dlg=document.createElement('dialog');dlg.id='roomD';document.body.appendChild(dlg);
+var src=function(v,n){return '/stilta/events/'+v.f+'/'+n+'.jpg'};
+var cards=el.querySelectorAll('.ev');
+cards.forEach(function(c){var v=V[c.dataset.i],im=new Image();im.alt=v.t;im.onload=function(){var p=c.querySelector('.pic');p.innerHTML='';p.appendChild(im)};im.src=src(v,1);
+c.addEventListener('click',function(){dlg.innerHTML='<form method="dialog"><button>close</button></form><h3>'+v.t+'</h3><p>'+v.d+' · '+v.k+'<br>'+v.l+'<br>'+v.r+'</p><div class="shots"></div>';var box=dlg.querySelector('.shots');(function add(n){var p=new Image();p.alt=v.t;p.onload=function(){box.appendChild(p);if(n<8)add(n+1)};p.src=src(v,n)})(1);dlg.showModal()})});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+var show=function(){cards.forEach(function(c,i){setTimeout(function(){c.classList.add('in')},i*140)})};
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();show()}},{threshold:.15});o.observe(el)}else show();
+})();
+</script>
+
+<script>(function(){var g=document.getElementById('grow');if(!('IntersectionObserver' in window)){g.classList.add('in');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){g.classList.add('in');o.disconnect()}},{threshold:.2});o.observe(g)})();</script>
+<script id="win-js">(function(){var w=document.querySelector('#grow .win .now');if(!w||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var t=['strawberry','resend','claude','zero','figma','flodesk','luma','miro','notion'],i=0;setInterval(function(){i=(i+1)%t.length;var b=document.createElement('b');b.textContent=t[i];w.querySelector('b').replaceWith(b)},1400)})()</script>
+<style id="type-css">.proof-t{font-size:clamp(28px,3.4vw,42px);margin:60px 0 18px}@media(min-width:701px){ul.proof{grid-template-columns:repeat(3,1fr)!important}}.mark{font-family:'Covered By Your Grace',cursive!important}h1{font-size:clamp(38px,4.6vw,64px)!important;max-width:11em!important;line-height:1.06!important}h1,h2,h3,#grow .nm,#grow .conv b{font-family:'Geist',system-ui,sans-serif!important;font-weight:500!important;letter-spacing:-.035em!important;font-style:normal!important}#grow .win p{letter-spacing:-.02em;font-size:20px}#grow .win .bar{justify-content:flex-start}#grow .win .bar span{margin-left:auto}</style>
+<script id="draw-js">(()=>{if(document.querySelector('.sch'))return;
+const css='.sch{display:block;width:100%;max-width:760px;height:auto;margin:26px 0 30px;color:#111;font-family:Geist,system-ui,sans-serif}.sch .l{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s ease}.sch.in .l{stroke-dashoffset:0}.sch text{font-size:15px;fill:currentColor;text-anchor:middle}.sch .d{fill:currentColor}@media(max-width:600px){.sch text{font-size:22px}}';
+const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+const L=(d,t)=>'<path class="l" pathLength="1" style="transition-delay:'+t+'s" d="'+d+'"/>';
+const T=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+s+'</text>';
+const dot=(path,dur)=>'<circle class="d" r="4"><animateMotion dur="'+dur+'s" repeatCount="indefinite" path="'+path+'"/></circle>';
+const doc=(x,y,t)=>L('M'+x+' '+y+'h34l12 12v48h-46z M'+(x+10)+' '+(y+24)+'h26 M'+(x+10)+' '+(y+35)+'h26 M'+(x+10)+' '+(y+46)+'h16',t);
+const loop='M130 60C130 20 250 20 250 20H510C510 20 630 20 630 60C630 100 510 100 510 100H250C250 100 130 100 130 60Z';
+const box=(x,y,w,s,t)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="34" rx="17" fill="#fff"/>'+L('M'+(x+17)+' '+y+'h'+(w-34)+'a17 17 0 0 1 0 34h-'+(w-34)+'a17 17 0 0 1 0-34z',t)+T(x+w/2,y+22,s);
+const cycle='<svg class="sch" viewBox="0 0 760 130" role="img" aria-label="try small, see who answers, keep or drop, write it down, then again">'
++L(loop,0)+dot(loop,7)+box(70,43,120,'try small',.3)+box(290,3,180,'see who answers',.6)+box(560,43,140,'keep or drop',.9)+box(300,83,160,'write it down',1.2)+'</svg>';
+const add=(el,pos,html)=>{if(!el)return;el.insertAdjacentHTML(pos,html);const s=pos==='afterend'?el.nextElementSibling:el.lastElementChild;
+const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){s.classList.add('in');o.disconnect()}},{threshold:.3});o.observe(s)};
+add(document.querySelector('#grow h2'),'afterend',cycle);
+})()
+</script>
+<script id="tip-js">(()=>{const u=document.querySelector('ul.proof');if(!u||u.querySelector('.tip'))return;
+const st=document.createElement('style');st.textContent='ul.proof li{position:relative;cursor:help;outline:none;transition:transform .3s}ul.proof li .tip{position:absolute;left:0;top:calc(100% + 8px);width:min(300px,100%);background:#111;color:#fff;border-radius:16px;padding:14px 16px;font-size:13px;line-height:1.5;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s;z-index:30;pointer-events:none}ul.proof li:hover,ul.proof li:focus{transform:translateY(-4px)}ul.proof li:hover .tip,ul.proof li:focus .tip{opacity:1;visibility:visible;transform:none}';document.head.appendChild(st);
+const t={'20+':'a sequence is a few emails that go out one after another. they live in the crm, so the sales team can run them without me.','6':'design, product, merchandising, sales, marketing and e commerce do not have the same problems, so the playbook speaks to each one differently.','11,408':'mostly people who work in gtm and product marketing.'};
+u.querySelectorAll('li').forEach(li=>{const x=t[li.querySelector('.n').textContent.trim()];if(!x)return;li.tabIndex=0;const s=document.createElement('span');s.className='tip';s.textContent=x;li.appendChild(s)})})()
+</script>
+<script id="seq-js">(()=>{const li=[...document.querySelectorAll('ul.proof li')].find(l=>l.querySelector('.n').textContent.trim()==='20+');const tip=li&&li.querySelector('.tip');if(!tip||tip.querySelector('.fl'))return;
+const st=document.createElement('style');st.textContent='ul.proof li .tip.wide{width:min(430px,86vw);padding:18px}.tip .fl{display:block;margin-top:14px}.tip .fl>b{display:block;font-weight:500;font-size:13px;margin:12px 0 6px}.tip .fl .r2{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.tip .fl em{font-style:normal;font-size:12px;border:1px solid rgba(255,255,255,.35);border-radius:30px;padding:4px 10px}.tip .fl em.last{background:#fff;color:#111;border-color:#fff}.tip .fl i{font-style:normal;opacity:.5}ul.proof li:hover .fl em,ul.proof li:focus .fl em{animation:fin .4s both}@keyframes fin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}';document.head.appendChild(st);
+const row=(title,steps)=>'<b>'+title+'</b><span class="r2">'+steps.map((s,i)=>'<em style="animation-delay:'+(i*.15)+'s"'+(i===steps.length-1?' class="last"':'')+'>'+s+'</em>').join('<i>→</i>')+'</span>';
+tip.classList.add('wide');tip.innerHTML='emails that go out one after another, from our crm. what they are for:<span class="fl">'+row('lumoomania, our weekly fashion x ai live',['invite','reminder','follow up','demo'])+row('demo',['first message','follow up','demo booked'])+'</span>'})()
+</script>
+</body>
+</html>
