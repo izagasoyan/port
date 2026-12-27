@@ -4,176 +4,179 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>iza gasoyan</title>
-<meta name="description" content="my map: from tbilisi to rome, bali, bangkok, madrid, barcelona, tbilisi, paris, salzburg. how i got here, and what i do now.">
-<meta property="og:title" content="iza gasoyan, my map">
+<meta name="description" content="i fill rooms, open markets, start from zero, connect people and take the mic. born in tbilisi, based in madrid.">
+<meta property="og:title" content="iza gasoyan">
 <meta property="og:description" content="love creating the right conditions to sell products.">
-<meta property="og:image" content="https://izagasoyan.vercel.app/map/runway2.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Geist:wght@300;400;500&display=swap">
+<meta property="og:image" content="https://izagasoyan.vercel.app/map/xl/sofa.jpg">
+<link rel="preload" href="/map/f/hand.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light;--ink:#0d0d0d;--mute:#777;--hand:"Covered By Your Grace","Bradley Hand",cursive;--g:max(24px,3.2vw)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.55 Geist,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit;text-decoration:none}button{all:unset;cursor:pointer}
-:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-header{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(22px + env(safe-area-inset-top,0px)) var(--g) 0}
-header .n{font:400 clamp(32px,3.2vw,42px)/1 var(--hand)}
-header nav{display:flex;gap:24px;font-size:15px}header nav a:hover,.end a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+@font-face{font-family:Hand;src:url(/map/f/hand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Geist;src:url(/map/f/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--ink:#111;--mute:#767676;--hand:Hand,"Bradley Hand",cursive;--g:max(22px,3.4vw);--air:clamp(120px,17vw,280px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.6 Geist,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{all:unset;cursor:pointer}img{display:block;max-width:100%}
+p,h1,h2,figure{margin:0}:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(20px + env(safe-area-inset-top,0px)) var(--g) 0}
+.name{font:clamp(34px,3.1vw,46px)/.84 var(--hand);rotate:-3deg;transform-origin:left}.name span{display:block}
+header nav{display:flex;align-items:center;gap:26px;font-size:15px;padding-top:6px}
+.burger{width:24px;height:44px;margin-block:-14px;display:grid;align-content:center;gap:6px}.burger i{height:1.5px;background:var(--ink)}
 /* opening */
 .open{position:relative;height:100svh;min-height:600px;overflow:hidden}
-.stage{position:absolute;inset:0;perspective:1500px;cursor:grab;touch-action:pan-y;-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0) 26%,#000 52%);mask-image:linear-gradient(to right,rgba(0,0,0,0) 26%,#000 52%)}
-.stage.drag{cursor:grabbing}
-.ring{position:absolute;left:69%;top:50%;transform-style:preserve-3d}
-.t{position:absolute;width:var(--w);margin:calc(var(--w)*-.4) 0 0 calc(var(--w)*-.5);will-change:transform,opacity}
-.t img{display:block;width:100%;box-shadow:0 18px 38px -16px rgba(0,0,0,.35)}
-.open .say0{position:absolute;left:var(--g);bottom:clamp(36px,7vh,72px);width:min(40%,600px);pointer-events:none;z-index:2}
-h1{font-size:clamp(38px,4.3vw,68px);line-height:1.02;letter-spacing:-.04em;font-weight:500;margin:0;text-wrap:balance}
-.drag-me{position:absolute;right:var(--g);bottom:28px;font:24px/1 var(--hand);color:var(--mute);pointer-events:none;margin:0}
-/* the route */
-.lead-in{padding:16vh var(--g) 14vh;max-width:1000px;font-size:clamp(26px,3.3vw,46px);line-height:1.18;letter-spacing:-.03em;margin:0;text-wrap:balance}
-.route{position:relative;max-width:1500px;margin:0 auto}
-.route>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
-.route path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
-.stop{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,1.6vw,26px);align-items:start;padding:0 var(--g);margin-bottom:clamp(110px,15vw,230px);scroll-margin-top:12vh}
-.stop>*{grid-column:var(--c);margin:0;grid-row:1;padding-top:max(0px,var(--t))}
-.stop>.nx{grid-row:auto;margin-top:var(--t);padding-top:0}
-figure{position:relative}
-figure button{display:block;width:100%;overflow:hidden}
-figure img{display:block;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
-figure button:hover img{transform:scale(1.025)}
-figcaption{font:20px/1.1 var(--hand);color:var(--mute);margin-top:10px}
-.say .pin{display:block;width:13px;height:13px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px #fff;margin-bottom:18px}
-.say .pl{font:clamp(34px,3.6vw,54px)/.95 var(--hand);margin:0 0 14px}
-.say .pl span{color:var(--mute);font-size:.62em;white-space:nowrap}
-.say h2{font-size:clamp(23px,2.05vw,31px);line-height:1.14;letter-spacing:-.03em;font-weight:500;margin:0 0 12px;text-wrap:balance}
-.say .tx{margin:0;max-width:32em;color:#333;text-wrap:pretty}
-.js figure,.js .say{opacity:0;translate:0 26px;transition:opacity .9s ease,translate 1.1s cubic-bezier(.2,.7,.1,1)}
-.js .say{translate:none}
-.js .in{opacity:1!important;translate:0 0!important}
-.sc{margin-top:24px;padding-top:18px;border-top:1px solid #dcdcdc;display:grid;gap:16px;font-size:15px;line-height:1.45;max-width:34em}
-.sc b{display:block;font-weight:500;margin-bottom:5px}.sc ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
-.todo{border:1px dashed #a5a5a5;border-radius:6px;padding:6px 10px;color:#6b6b6b}.todo::before{content:"to fill: "}
-.ask{justify-self:start;font-size:16px;padding-block:6px}.ask u{font:26px/1 var(--hand);text-decoration:none;border-bottom:1.6px solid var(--ink);margin-left:4px}
-/* services */
-.serv{padding:0 var(--g);margin-bottom:clamp(110px,14vw,210px);scroll-margin-top:12vh}
-.serv h2{font-size:clamp(34px,4.3vw,66px);line-height:1.02;letter-spacing:-.04em;font-weight:500;margin:0 0 36px}
-.serv ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.serv li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,.8fr);gap:6px 28px;align-items:baseline;padding:22px 0;border-bottom:1px solid #dcdcdc}
-.serv h3{font-size:clamp(21px,2vw,29px);line-height:1.15;letter-spacing:-.03em;font-weight:500;margin:0}.serv p{margin:0;color:#333}
-.serv .pf{text-align:right}.serv .pf a{font:24px/1.1 var(--hand);border-bottom:1.4px solid currentColor;margin-left:12px;white-space:nowrap}
-@media(max-width:820px){.serv li{grid-template-columns:minmax(0,1fr)}.serv .pf{text-align:left}.serv .pf a{margin:0 14px 0 0}}
-/* where next */
-.end{padding:0 var(--g) 40px;text-align:center}
-.serv .pin{position:relative;z-index:1;display:block;width:13px;height:13px;border-radius:50%;border:1.6px solid var(--ink);background:#fff;margin-bottom:22px}
-.end h2{font:clamp(64px,11vw,170px)/.86 var(--hand);margin:0 0 20px}
-.end p{font-size:clamp(18px,1.6vw,22px);line-height:1.4;margin:0 auto 34px;max-width:27em;text-wrap:balance}
-.go{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:15px 28px;margin:0 5px 10px}
-.go.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.end .go:hover{text-decoration:none;opacity:.82}
-footer{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin-top:14vh;font-size:15px;color:#444}
-/* rail */
-.rail{position:fixed;right:18px;top:50%;translate:0 -50%;z-index:4;display:none;flex-direction:column;gap:2px;text-align:right;opacity:0;transition:opacity .4s;pointer-events:none}
-.rail.on{opacity:1;pointer-events:auto}
-.rail a{font-size:13px;color:#9a9a9a;padding:3px 0;line-height:1.3}.rail a:hover{color:var(--ink)}
-.rail a.here{font:23px/1 var(--hand);color:var(--ink)}
-@media(min-width:1380px){.rail{display:flex}.route{padding-right:70px}}
-dialog{border:0;padding:0;background:none;max-width:94vw;max-height:94vh;margin:auto}dialog::backdrop{background:rgba(255,255,255,.95)}
-dialog img{display:block;max-width:92vw;max-height:80vh;width:auto;height:auto;margin:auto}dialog p{font:28px/1.1 var(--hand);text-align:center;margin:16px 0 0}
+.stage{position:absolute;inset:0;perspective:1700px;cursor:grab;touch-action:pan-y}.stage.drag{cursor:grabbing}
+.ring{position:absolute;left:62%;top:47%;transform-style:preserve-3d}
+.t{position:absolute;width:var(--w);margin:calc(var(--w)*-.4) 0 0 calc(var(--w)*-.5);will-change:transform}
+.t img{width:100%}
+.open h1{position:absolute;z-index:3;left:var(--g);bottom:clamp(30px,5vh,52px);font-size:clamp(17px,1.35vw,21px);line-height:1.35;font-weight:400;letter-spacing:-.01em;width:15em;pointer-events:none;background:#fff;box-shadow:0 0 22px 18px #fff}
+.hint{position:absolute;z-index:3;right:var(--g);bottom:clamp(30px,5vh,52px);font:26px/1 var(--hand);pointer-events:none;transition:opacity .4s}
+/* story */
+main{position:relative}
+.wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.wire path{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round}
+main>section{position:relative;z-index:1}
+.birth{padding:clamp(110px,15vw,230px) var(--g) var(--air);text-align:center}
+.birth h2{font:clamp(46px,7.4vw,124px)/.92 var(--hand);max-width:11em;margin:0 auto;text-wrap:balance}
+.birth p{margin-top:32px;font-size:clamp(16px,1.25vw,19px)}
+.ch{margin-bottom:var(--air);scroll-margin-top:0}
+.ch h2{font:clamp(64px,10.4vw,184px)/.8 var(--hand)}
+.hero{position:relative;height:min(100svh,66vw);min-height:460px;overflow:clip}
+.hero img{position:absolute;inset:-7% 0;width:100%;height:114%;object-fit:cover;transform:translateY(var(--p,0))}
+.hero::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.hero h2{position:absolute;z-index:1;left:var(--g);bottom:clamp(26px,3.4vw,56px);color:#fff;rotate:-2deg;transform-origin:left bottom}
+.hero .at{position:absolute;z-index:1;right:var(--g);bottom:clamp(26px,3.4vw,56px);color:#fff;font:clamp(20px,1.8vw,28px)/1 var(--hand)}
+.tx .big{font-size:clamp(22px,2.15vw,34px);line-height:1.2;letter-spacing:-.028em;text-wrap:balance}
+.tx p+p,.tx .big+p{margin-top:20px;max-width:29em;color:#333}
+.gap{font-size:15px}.blank{display:inline-block;min-width:4.4em;border-bottom:1.4px solid var(--ink);color:#8a8a8a;font:22px/1.1 var(--hand);text-align:center;margin-right:4px}
+.ask{display:inline-block;margin-top:30px;font:clamp(28px,2.4vw,38px)/1.05 var(--hand);border-bottom:1.6px solid currentColor;transition:letter-spacing .4s}.ask:hover{letter-spacing:.025em}
+figure button{display:block;width:100%;overflow:hidden}figure img{width:100%;height:auto;transition:transform 1.4s cubic-bezier(.2,.7,.1,1)}figure button:hover img{transform:scale(1.03)}
+figcaption{font:20px/1.1 var(--hand);margin-top:10px}
+.in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,1.8vw,30px);padding:clamp(56px,7vw,120px) var(--g) 0;align-items:start}
+.in .tx{grid-column:1/span 4}.trio{grid-column:6/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(30px,4vw,70px) clamp(14px,1.8vw,30px)}
+.trio .a{grid-column:1/-1}.trio .b{grid-column:1/span 4}.trio .c{grid-column:5/-1;margin-top:26%}
+.in.flip .tx{grid-column:9/-1;order:2}.in.flip .trio{grid-column:1/span 7;grid-row:1}.in.flip .tx{grid-row:1}
+.in.flip .trio .a{grid-column:2/-1}.in.flip .trio .b{grid-column:1/span 4}
+.side{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,1.8vw,30px);align-items:center}
+.side .lead{grid-column:1/span 7}.side .lead img{height:min(92vh,62vw);object-fit:cover}.side .lead figcaption{padding-left:var(--g)}
+.side .tx{grid-column:8/-1;padding:0 var(--g) 0 clamp(6px,1.4vw,26px)}
+.side .tx h2,.zero h2{font-size:clamp(64px,8.4vw,150px);margin:0 0 .3em -.02em;text-wrap:balance}
+.side.r .lead{grid-column:7/-1;grid-row:1}.side.r .lead img{object-position:50% 30%}.side.r .lead figcaption{padding:0}
+.side.r .tx{grid-column:1/span 6;grid-row:1;padding:0 clamp(6px,1.4vw,26px) 0 var(--g)}
+.pair,.four{grid-column:1/-1;display:grid;padding:clamp(60px,8vw,130px) var(--g) 0;column-gap:clamp(14px,1.8vw,30px);align-items:start}
+.pair{grid-template-columns:repeat(12,minmax(0,1fr))}.pair .a{grid-column:2/span 4;margin-top:9vw}.pair .b{grid-column:7/-1}
+.four{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}.four img{aspect-ratio:4/5;object-fit:cover}
+.zero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,1.8vw,30px);padding:0 var(--g);align-items:end}
+.zero .tx{grid-column:1/span 5;grid-row:1;align-self:center}.zero .tall{grid-column:7/-1;grid-row:1}
+.count{grid-column:1/-1;display:grid;grid-template-columns:1.5fr 1.4fr .8fr 1.3fr;align-items:baseline;gap:20px;margin-top:clamp(60px,8vw,130px)}
+.count b{display:block;font:clamp(110px,18vw,320px)/.72 var(--hand);margin-bottom:.12em}.count p{font-size:clamp(16px,1.3vw,20px)}.count .n{max-width:14em;color:#333}
+.end{height:100svh;min-height:620px;overflow:hidden;color:#fff}.end>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.end::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(40,0,8,.62),transparent 58%)}
+.end>div{position:absolute;z-index:1;left:var(--g);bottom:clamp(34px,5vw,80px)}
+.end h2{font:clamp(80px,12.5vw,220px)/.8 var(--hand);rotate:-2deg;transform-origin:left bottom}.end p{margin:26px 0;font-size:clamp(17px,1.4vw,21px);max-width:20em}
+.go{display:inline-block;background:#fff;color:var(--ink);padding:16px 30px;border-radius:99px}.go:hover{opacity:.88}
+footer{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;padding:26px var(--g) calc(26px + env(safe-area-inset-bottom,0px));font-size:15px}footer div{display:flex;flex-wrap:wrap;gap:8px 26px}footer a:hover,header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+/* the line passes behind words, never through them */
+.tx,.count,.birth p,.open h1{background:#fff}figcaption{background:#fff;width:fit-content;padding-right:6px}.count{padding-block:10px}
+/* menu */
+#menu{border:0;margin:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#fff;color:var(--ink);overflow:hidden}
+#menu[open]{display:grid;grid-template-columns:1.1fr 1fr}
+#menu .pic{position:relative;overflow:hidden}#menu .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}#menu .pic img.on{opacity:1}
+#menu ul{list-style:none;margin:0;padding:calc(20px + env(safe-area-inset-top,0px)) var(--g) 40px;text-align:right;overflow:auto;align-content:start;display:grid;gap:clamp(6px,1.4vh,16px)}
+#menu li>*{font:clamp(38px,min(4.5vw,8.4vh),74px)/1 var(--hand);padding-block:2px}#menu li a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+#menu li.x{margin-bottom:4vh}#menu li.x button,#menu li.s a{font-size:clamp(26px,2.2vw,34px)}#menu li.s:first-of-type{margin-top:3vh}
+#big{border:0;padding:0;background:none;max-width:94vw;max-height:94vh;margin:auto}#big::backdrop{background:rgba(255,255,255,.96)}#big img{max-width:92vw;max-height:82vh;width:auto;height:auto;margin:auto}#big p{font:28px/1.1 var(--hand);text-align:center;margin-top:16px}
+.js figure button{clip-path:inset(0 0 12% 0);opacity:0;transition:clip-path 1.2s cubic-bezier(.2,.7,.1,1),opacity .8s}.js figure.on button{clip-path:inset(0);opacity:1}
 @media(max-width:820px){
- .open{height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column}
- .stage{position:relative;height:66svh;min-height:430px;overflow:hidden;-webkit-mask-image:none;mask-image:none}
- .ring{left:50%;top:56%}
- .open .say0{position:static;width:auto;padding:14px var(--g) 0}
- .drag-me{bottom:auto;top:calc(66svh - 26px);right:auto;left:0;width:100%;text-align:center}
- .lead-in{padding:12vh var(--g) 9vh}
- .stop{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin-bottom:96px}
- .say .pl{margin-bottom:12px}
- .stop>*,.stop>.nx{grid-row:auto;grid-column:auto;padding-top:0;margin-top:0}
- .stop>.say,.stop>.lead{grid-column:1/-1}.stop>.half:last-child:nth-child(odd){grid-column:1/-1}
- .say{padding:0 12% 0 0!important}.stop:nth-of-type(even) .say{padding:0 0 0 12%!important}
- figcaption{font-size:18px;margin-top:7px}
+ .open{height:auto;min-height:0;overflow:visible}.stage{position:relative;height:74svh;min-height:470px;overflow:hidden}.ring{left:50%;top:55%}
+ .open h1{position:static;box-shadow:none;padding:6px var(--g) 0;width:auto;max-width:13em;font-size:19px}.hint{top:calc(74svh + 8px);bottom:auto}
+ .hero{height:78svh}.hero h2{font-size:23vw;line-height:.78;max-width:3.4em}.hero .at{top:22px;bottom:auto;left:var(--g);right:auto}
+ .in,.side,.zero{display:block}.in .trio{margin-top:52px}.in.flip{display:flex;flex-direction:column}.in.flip .tx{order:0}.in.flip .trio{order:1}
+ .side .lead img{height:auto;aspect-ratio:4/5}.side .tx,.side.r .tx{padding:0 var(--g)}
+ .side .tx h2,.zero h2{font-size:23vw;margin:.34em 0 .3em}.side .lead figcaption,.side.r .lead figcaption{display:none}
+ .zero{padding:0;display:flex;flex-direction:column}.zero .tall{order:-1;align-self:stretch}.zero .tall figcaption{display:none}.zero .tx{padding:0 var(--g);align-self:stretch}
+ .pair .a{grid-column:1/span 7;margin:0 0 30px}.pair .b{grid-column:2/-1}.four{grid-template-columns:1fr 1fr;row-gap:26px;align-items:start}
+ .count{grid-template-columns:1fr;gap:34px;padding:0 var(--g);align-self:stretch}.count b{display:inline;font-size:40vw;margin:0 .04em 0 0}
+ .end::after{background:linear-gradient(transparent 30%,rgba(40,0,8,.78))}.end h2{font-size:25vw}.end>img{object-position:56% 50%}
+ #menu[open]{grid-template-columns:1fr}#menu .pic{display:none}#menu li>*{font-size:clamp(40px,12vw,56px)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js figure,.js .say{opacity:1;translate:none;transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js figure button{clip-path:none;opacity:1;transition:none}}
 </style>
 </head>
 <body>
-<header><a class="n" href="/">iza gasoyan</a><nav><a href="#services">services</a><a href="/work/">work</a><a href="mailto:gasoyanizabela@gmail.com">write to me</a></nav></header>
-<main>
-<section class="open">
-  <div class="stage" id="stage"><div class="ring" id="ring"></div></div>
-  <div class="say0"><h1>love creating the right conditions to sell products</h1></div>
-  <p class="drag-me" id="hint">drag me</p>
+<header><a class="name" href="/"><span>iza</span><span>gasoyan</span></a><nav><a href="mailto:gasoyanizabela@gmail.com">contact</a><button type="button" class="burger" id="mo" aria-label="open menu"><i></i><i></i></button></nav></header>
+<main id="main">
+<svg class="wire" aria-hidden="true"><path id="line"/></svg>
+<section class="open"><div class="stage" id="stage"><div class="ring" id="ring"></div></div><h1>love creating the right conditions to sell products</h1><p class="hint" id="hint">drag me</p></section>
+
+<section class="birth"><h2>i was born in tbilisi and i've been moving between worlds ever since.</h2><p>policy, startups, fashion. here is what it taught me to do.</p></section>
+
+<section class="ch full" id="rooms">
+ <div class="hero"><img data-w src="/map/xl/gtm.jpg" alt="a full room in barcelona listening to a speaker"><h2>i fill rooms</h2><span class="at">barcelona, july</span></div>
+ <div class="in"><div class="tx"><p class="big">a night on selling, a pilates class, a workshop with real garments on the table.</p><p>i take care of the idea, the guest list, the place, the day itself and everyone who should hear from you after.</p><p class="gap"><span class="blank">to fill</span> people came to these four</p><a class="ask" href="mailto:gasoyanizabela@gmail.com?subject=a%20room">ask me for a room</a></div>
+ <div class="trio"><figure class="a"><button type="button"><img src="/map/studio.jpg" width="1400" height="1050" alt="barcelona, september" loading=lazy></button><figcaption>barcelona, september</figcaption></figure><figure class="b w"><button type="button"><img src="/map/pilates.jpg" width="1400" height="1050" alt="madrid, september" loading=lazy></button><figcaption>madrid, september</figcaption></figure><figure class="c"><button type="button"><img src="/map/clay.jpg" width="800" height="600" alt="madrid, clay launch" loading=lazy></button><figcaption>madrid, clay launch</figcaption></figure></div></div>
 </section>
-<p class="lead-in" id="map">this is my map. it starts in tbilisi, goes through policy, startups and fashion, and it only looks random until you follow the line.</p>
-<div class="route" id="route"><svg aria-hidden="true"><path id="line"/></svg>
-<section class="stop" id="p0"><div class="say" style="--c:2/span 5;--t:0vw"><i class="pin"></i><p class="pl">tbilisi <span>the start</span></p><h2>it starts here.</h2><p class="tx">i was born in tbilisi. russian and french are my native languages, armenian comes along when it wants to. moving between worlds was never something i had to learn.</p></div></section>
-<section class="stop" id="p1"><div class="say" style="--c:1/span 4;--t:9vw"><i class="pin"></i><p class="pl">rome <span>2023</span></p><h2>i started with policy.</h2><p class="tx">sciences po, then eu affairs at flint in brussels. it taught me to read two hundred pages, find what matters and say it simply. rome was my first stage, at the french embassy, for wil europe.</p><div class="sc"><div><b>what i did</b><ul><li>european affairs at flint global, brussels</li><li class="todo">which files you worked on, and for what kind of client</li></ul></div><div><b>what came out</b><ul><li class="todo">one thing your work helped decide</li></ul></div><a class="ask" href="mailto:gasoyanizabela@gmail.com?subject=entering%20a%20new%20market">ask me for <u>entering a new market</u></a></div></div><figure style="--c:5/span 8;--t:0vw" class="lead"><button type="button" aria-label="open photo: wil europe, french embassy"><img src="/map/rome.jpg" width="1000" height="666" alt="wil europe, french embassy" loading=lazy></button><figcaption>wil europe, french embassy</figcaption></figure></section>
-<section class="stop" id="p2"><div class="say" style="--c:9/span 4;--t:3vw"><i class="pin"></i><p class="pl">bali <span>2024</span></p><h2>then i went to see the world the papers were about.</h2><p class="tx">delegate for france at the world water forum, a microphone in front of me and my face on a very large screen.</p><div class="sc"><div><b>what i did</b><ul><li>delegate for france, 10th world water forum</li><li class="todo">what you defended or negotiated</li></ul></div><div><b>what came out</b><ul><li>on stage in front of the forum</li><li class="todo">what came after</li></ul></div><a class="ask" href="mailto:gasoyanizabela@gmail.com?subject=talks%2C%20panels%20and%20advice">ask me for <u>talks, panels and advice</u></a></div></div><figure style="--c:1/span 4;--t:0vw" class="lead"><button type="button" aria-label="open photo: on the screen"><img src="/map/bali.jpg" width="749" height="1000" alt="on the screen" loading=lazy></button><figcaption>on the screen</figcaption></figure><figure style="--c:6/span 3;--t:12vw" class="half"><button type="button" aria-label="open photo: world water forum"><img src="/map/water.jpg" width="480" height="600" alt="world water forum" loading=lazy></button><figcaption>world water forum</figcaption></figure></section>
-<section class="stop" id="p3"><div class="say" style="--c:1/span 3;--t:4vw"><i class="pin"></i><p class="pl">singapore, jakarta, bangkok <span>2024</span></p><h2>i learned how companies enter a country that isn't theirs.</h2><p class="tx">eurocham, business france, a report on france in indonesia, and a panel in bangkok on governing ai. that question never left me.</p><div class="sc"><div><b>what i did</b><ul><li>stakeholder relations at eurocham, singapore</li><li>market report on france in indonesia, with business france</li></ul></div><div><b>what came out</b><ul><li>the report, with recommendations</li><li>a panel in bangkok on governing ai</li></ul></div><a class="ask" href="mailto:gasoyanizabela@gmail.com?subject=entering%20a%20new%20market">ask me for <u>entering a new market</u></a></div></div><figure style="--c:4/span 9;--t:0vw" class="lead"><button type="button" aria-label="open photo: global sustainable development congress"><img src="/map/bangkok.jpg" width="1000" height="750" alt="global sustainable development congress" loading=lazy></button><figcaption>global sustainable development congress</figcaption></figure></section>
-<section class="stop" id="p4"><div class="say" style="--c:5/span 5;--t:0vw"><i class="pin"></i><p class="pl">valencia <span>2025</span></p><h2>i realised i love building more than advising.</h2><p class="tx">plug and play. scouting startups for investors, from spain to the caucasus. i stopped writing about the people who build and went to sit next to them.</p><div class="sc"><div><b>what i did</b><ul><li>startup scouting and vc analysis at plug and play</li><li>valencia and the caucasus</li></ul></div><div><b>what came out</b><ul><li class="todo">how many startups, which corporates or investors</li></ul></div><a class="ask" href="mailto:gasoyanizabela@gmail.com?subject=partnerships%20and%20startup%20scouting">ask me for <u>partnerships and startup scouting</u></a></div></div></section>
-<section class="stop" id="p5"><div class="say" style="--c:1/span 4;--t:3vw"><i class="pin"></i><p class="pl">madrid <span>2026</span></p><h2>so i moved to where the founders are.</h2><p class="tx">south summit, then pitchless. four private forums, a founders community, and one week that says it all: 700 leads, 125 qualified, three demos booked.</p><div class="sc"><div><b>what i did</b><ul><li>south summit: four private forums, international sales and partnerships</li><li>pitchless: a 7 day go to market sprint, co run</li></ul></div><div><b>what came out</b><ul><li>700 leads, 125 qualified, 3 demos booked</li><li class="todo">south summit: partners signed, countries</li></ul></div><a class="ask" href="mailto:gasoyanizabela@gmail.com?subject=partnerships%20and%20startup%20scouting">ask me for <u>partnerships and startup scouting</u></a></div></div><figure style="--c:6/span 7;--t:0vw" class="lead"><button type="button" aria-label="open photo: home"><img src="/map/street.jpg" width="800" height="600" alt="home" loading=lazy></button><figcaption>home</figcaption></figure><figure style="--c:6/span 4;--t:2vw" class="half nx"><button type="button" aria-label="open photo: community, small format"><img src="/map/trio.jpg" width="800" height="600" alt="community, small format" loading=lazy></button><figcaption>community, small format</figcaption></figure></section>
-<section class="stop" id="p6"><div class="say" style="--c:9/span 4;--t:2vw"><i class="pin"></i><p class="pl">barcelona <span>2026</span></p><h2>i found out that a room sells better than a sequence.</h2><p class="tx">a night on selling in the age of ai. a workshop with real garments on the table. people came to try, not to watch.</p><div class="sc"><div><b>what i did</b><ul><li>gtm night: concept, run of show, follow up</li><li>lumoo workshop: concept, invite list, run of show, follow up</li></ul></div><div><b>what came out</b><ul><li class="todo">how many people came to each</li><li class="todo">meetings or clients that came out of it</li></ul></div><a class="ask" href="mailto:gasoyanizabela@gmail.com?subject=events%20that%20sell">ask me for <u>events that sell</u></a></div></div><figure style="--c:1/span 7;--t:0vw" class="lead"><button type="button" aria-label="open photo: selling in the age of ai, july"><img src="/map/gtm.jpg" width="1400" height="1050" alt="selling in the age of ai, july" loading=lazy></button><figcaption>selling in the age of ai, july</figcaption></figure><figure style="--c:2/span 7;--t:2vw" class="half nx"><button type="button" aria-label="open photo: designing the ai fashion studio, september"><img src="/map/studio.jpg" width="1400" height="1050" alt="designing the ai fashion studio, september" loading=lazy></button><figcaption>designing the ai fashion studio, september</figcaption></figure></section>
-<section class="stop" id="p7"><div class="say" style="--c:5/span 5;--t:0vw"><i class="pin"></i><p class="pl">tbilisi, again <span>2026</span></p><h2>then i went back, this time to build.</h2><p class="tx">i had worked on the caucasus from a desk in valencia. in august i went to actually sit in it. it's one of those regions everyone sleeps on until it's too late to be early.</p><div class="sc"><div><b>what i did</b><ul><li class="todo">what you did there: who you met, what you organised</li></ul></div><div><b>what came out</b><ul><li class="todo">what came out of it</li></ul></div><a class="ask" href="mailto:gasoyanizabela@gmail.com?subject=entering%20a%20new%20market">ask me for <u>entering a new market</u></a></div></div></section>
-<section class="stop" id="p8"><div class="say" style="--c:7/span 5;--t:2vw"><i class="pin"></i><p class="pl">paris <span>2026</span></p><h2>fashion was new to me. so i went all in.</h2><p class="tx">i joined lumoo knowing nothing about the sector. two months later i was at fashion week, in the middle of frou frous, incredible silhouettes and extravagant iced lattes.</p><div class="sc"><div><b>what i did</b><ul><li>growth at lumoo, from zero: playbook, outbound, events, content</li></ul></div><div><b>what came out</b><ul><li>a playbook the sales team runs from the crm</li><li class="todo">meetings from fashion week</li></ul></div><a class="ask" href="mailto:gasoyanizabela@gmail.com?subject=go%20to%20market%20from%20zero">ask me for <u>go to market from zero</u></a></div></div><figure style="--c:1/span 5;--t:0vw" class="lead"><button type="button" aria-label="open photo: fashion week"><img src="/map/runway.jpg" width="1050" height="1400" alt="fashion week" loading=lazy></button><figcaption>fashion week</figcaption></figure><figure style="--c:7/span 6;--t:10vw" class="half nx"><button type="button" aria-label="open photo: rue de rivoli"><img src="/map/rivoli.jpg" width="1400" height="1050" alt="rue de rivoli" loading=lazy></button><figcaption>rue de rivoli</figcaption></figure><figure style="--c:4/span 5;--t:3vw" class="half nx"><button type="button" aria-label="open photo: off duty"><img src="/map/sofa.jpg" width="1400" height="1050" alt="off duty" loading=lazy></button><figcaption>off duty</figcaption></figure><figure style="--c:10/span 3;--t:-14vw" class="half nx"><button type="button" aria-label="open photo: the other part of paris"><img src="/map/steak.jpg" width="1400" height="1050" alt="the other part of paris" loading=lazy></button><figcaption>the other part of paris</figcaption></figure></section>
-<section class="stop" id="p9"><div class="say" style="--c:2/span 5;--t:5vw"><i class="pin"></i><p class="pl">salzburg <span>2026</span></p><h2>and policy came back, through the side door.</h2><p class="tx">salzburg global fellow, one of 28 from over 400. tech, society and governance in europe. everything i had left was suddenly useful again.</p><div class="sc"><div><b>what i did</b><ul><li>salzburg global fellow, 1 of 28 from 400+</li><li>ai governance and market entry</li></ul></div><div><b>what came out</b><ul><li class="todo">what you worked on or published with the group</li></ul></div><a class="ask" href="mailto:gasoyanizabela@gmail.com?subject=talks%2C%20panels%20and%20advice">ask me for <u>talks, panels and advice</u></a></div></div><figure style="--c:8/span 4;--t:0vw" class="lead"><button type="button" aria-label="open photo: salzburg global"><img src="/map/salzburg.jpg" width="676" height="846" alt="salzburg global" loading=lazy></button><figcaption>salzburg global</figcaption></figure><figure style="--c:7/span 6;--t:3vw" class="half nx"><button type="button" aria-label="open photo: the evening after"><img src="/map/library.jpg" width="800" height="600" alt="the evening after" loading=lazy></button><figcaption>the evening after</figcaption></figure></section>
-<section class="stop" id="p10"><div class="say" style="--c:8/span 5;--t:1vw"><i class="pin"></i><p class="pl">madrid, again <span>now</span></p><h2>now i do all of it at once.</h2><p class="tx">growth at lumoo. panels in spanish. pilates with founders. launches, dinners, long tables. i put people, markets and products that don't know each other in the same room, and see what sells.</p><div class="sc"><div><b>what i did</b><ul><li>a panel on ai in retail, in spanish</li><li>clay launch: the concept</li><li>pilates for founders: everything, from guest list to follow up</li></ul></div><div><b>what came out</b><ul><li class="todo">how many founders, what it led to</li></ul></div><a class="ask" href="mailto:gasoyanizabela@gmail.com?subject=events%20that%20sell">ask me for <u>events that sell</u></a></div></div><figure style="--c:1/span 7;--t:0vw" class="lead"><button type="button" aria-label="open photo: a panel on ai in retail"><img src="/map/panel.jpg" width="800" height="533" alt="a panel on ai in retail" loading=lazy></button><figcaption>a panel on ai in retail</figcaption></figure><figure style="--c:9/span 4;--t:3vw" class="half nx"><button type="button" aria-label="open photo: clay, madrid launch"><img src="/map/clay.jpg" width="800" height="600" alt="clay, madrid launch" loading=lazy></button><figcaption>clay, madrid launch</figcaption></figure><figure style="--c:3/span 6;--t:3vw" class="half nx"><button type="button" aria-label="open photo: breathe. build. repeat."><img src="/map/pilates.jpg" width="1400" height="1050" alt="breathe. build. repeat." loading=lazy></button><figcaption>breathe. build. repeat.</figcaption></figure><figure style="--c:9/span 3;--t:2vw" class="half nx"><button type="button" aria-label="open photo: on the record"><img src="/map/interview.jpg" width="800" height="600" alt="on the record" loading=lazy></button><figcaption>on the record</figcaption></figure></section>
-<section class="serv" id="services"><i class="pin o"></i><h2>what you can ask me for</h2><ul>
-<li><h3>go to market from zero</h3><p>who you sell to, what you say, and a first pipeline your team can run without me.</p><div class="pf"><a href="#p8">paris</a><a href="#p5">madrid</a></div></li>
-<li><h3>entering a new market</h3><p>spain, france, the nordics or the caucasus: the market, who decides, and the first conversations.</p><div class="pf"><a href="#p3">singapore</a><a href="#p7">tbilisi</a></div></li>
-<li><h3>events that sell</h3><p>the concept, the guest list, the place, the day itself and the follow up.</p><div class="pf"><a href="#p6">barcelona</a><a href="#p10">madrid</a></div></li>
-<li><h3>partnerships and startup scouting</h3><p>finding the right partner or startup, and getting both sides to the table.</p><div class="pf"><a href="#p4">valencia</a><a href="#p5">madrid</a></div></li>
-<li><h3>talks, panels and advice</h3><p>go to market with ai, fashion and tech, europe. in french, english, spanish or russian.</p><div class="pf"><a href="#p2">bali</a><a href="#p9">salzburg</a></div></li>
-</ul></section>
-<section class="end" id="next"><h2>where next?</h2><p>maybe it's your product, your market or your city. if you need the right people in the right room, tell me about it.</p><a class="go" href="mailto:gasoyanizabela@gmail.com">write to me</a><a class="go o" href="/work/">see the work</a>
-<footer><a href="https://www.linkedin.com/in/izabelagasoyan/" target="_blank" rel="noopener">linkedin</a><a href="https://gasoyanizabela.substack.com" target="_blank" rel="noopener">izamania, my substack</a><a href="https://www.instagram.com/ecouture.mag/" target="_blank" rel="noopener">écouture</a><a href="mailto:gasoyanizabela@gmail.com">gasoyanizabela@gmail.com</a></footer></section>
-</div>
+
+<section class="ch side" id="markets">
+ <div class="lead"><figure class="w"><button type="button"><img src="/map/street.jpg" width="800" height="600" alt="madrid" loading=lazy></button><figcaption>madrid</figcaption></figure></div>
+ <div class="tx"><h2>i open markets</h2><p class="big">brussels, singapore, jakarta, valencia, madrid.</p><p>i learn how a place works, who decides, and who to call first. then i help you get in. a report on france in indonesia, a playbook for spain's public sector, and the caucasus, where i come from.</p><p class="gap"><span class="blank">to fill</span> a company i helped enter a market</p><a class="ask" href="mailto:gasoyanizabela@gmail.com?subject=a%20new%20market">ask me about a market</a></div>
+ <div class="pair"><figure class="a"><button type="button"><img src="/map/airport.jpg" width="800" height="600" alt="between two cities" loading=lazy></button><figcaption>between two cities</figcaption></figure><figure class="b w"><button type="button"><img src="/map/rivoli.jpg" width="1400" height="1050" alt="paris, rue de rivoli" loading=lazy></button><figcaption>paris, rue de rivoli</figcaption></figure></div>
+</section>
+
+<section class="ch zero" id="zero">
+ <div class="tx"><h2>i start from zero</h2><p class="big">no playbook, small budget, a sector i had never worked in. that's the part i like.</p><p>i joined lumoo knowing nothing about fashion. today the sales team runs the playbook i wrote.</p><a class="ask" href="mailto:gasoyanizabela@gmail.com?subject=starting%20from%20zero">ask me to start something</a></div>
+ <figure class="tall"><button type="button"><img data-w src="/map/xl/runway2.jpg" width="1350" height="1800" alt="paris, fashion week" loading=lazy></button><figcaption>paris, fashion week</figcaption></figure>
+ <div class="count"><p><b>700</b> leads</p><p><b>125</b> qualified</p><p><b>3</b> demos</p><p class="n">in seven days, co run with pitchless in madrid</p></div>
+</section>
+
+<section class="ch full" id="people">
+ <div class="hero"><img data-w src="/map/xl/steak.jpg" alt="lunch for two on a red cafe table in paris" loading=lazy><h2>i connect people</h2><span class="at">paris, october</span></div>
+ <div class="in flip"><div class="tx"><p class="big">founders, investors, brands, institutions. people who had no reason to meet.</p><p>four private forums at south summit, a founders community with pitchless, startup scouting at plug and play from spain to the caucasus.</p><p class="gap"><span class="blank">to fill</span> partnerships signed</p><a class="ask" href="mailto:gasoyanizabela@gmail.com?subject=an%20intro">ask me for an intro</a></div>
+ <div class="trio"><figure class="a"><button type="button"><img src="/map/trio.jpg" width="800" height="600" alt="madrid" loading=lazy></button><figcaption>madrid</figcaption></figure><figure class="b w"><button type="button"><img src="/map/library.jpg" width="800" height="600" alt="salzburg, the evening after" loading=lazy></button><figcaption>salzburg, the evening after</figcaption></figure><figure class="c"><button type="button"><img src="/map/shop.jpg" width="1000" height="750" alt="working from a shop floor" loading=lazy></button><figcaption>working from a shop floor</figcaption></figure></div></div>
+</section>
+
+<section class="ch side r" id="mic">
+ <div class="lead"><figure class="w"><button type="button"><img src="/map/salzburg.jpg" width="676" height="846" alt="salzburg global, 1 of 28 from 400+" loading=lazy></button><figcaption>salzburg global, 1 of 28 from 400+</figcaption></figure></div>
+ <div class="tx"><h2>i take the mic</h2><p class="big">in french, english, spanish or russian.</p><p>on ai and retail, on governing technology, on water, on how europe sells. on stage or moderating.</p><a class="ask" href="mailto:gasoyanizabela@gmail.com?subject=a%20talk%20or%20a%20panel">ask me to speak</a></div>
+ <div class="four"><figure class=""><button type="button"><img src="/map/rome.jpg" width="1000" height="666" alt="rome, wil europe" loading=lazy></button><figcaption>rome, wil europe</figcaption></figure><figure class=""><button type="button"><img src="/map/bali.jpg" width="749" height="1000" alt="bali, world water forum" loading=lazy></button><figcaption>bali, world water forum</figcaption></figure><figure class=""><button type="button"><img src="/map/bangkok.jpg" width="1000" height="750" alt="bangkok, sustainable development congress" loading=lazy></button><figcaption>bangkok, sustainable development congress</figcaption></figure><figure class=""><button type="button"><img src="/map/panel.jpg" width="800" height="533" alt="madrid, ai in retail" loading=lazy></button><figcaption>madrid, ai in retail</figcaption></figure></div>
+</section>
+
+<section class="end" id="next"><img data-w src="/map/xl/sofa.jpg" alt="iza on a red velvet sofa in paris" loading=lazy><div><h2>where next?</h2><p>your product, your market, your city. tell me about it.</p><a class="go" href="mailto:gasoyanizabela@gmail.com">write to me</a></div></section>
+
 </main>
-<nav class="rail" id="rail" aria-label="places"><a href="#p0">tbilisi</a><a href="#p1">rome</a><a href="#p2">bali</a><a href="#p3">singapore</a><a href="#p4">valencia</a><a href="#p5">madrid</a><a href="#p6">barcelona</a><a href="#p7">back home</a><a href="#p8">paris</a><a href="#p9">salzburg</a><a href="#p10">now</a></nav>
+<footer><div><a href="/work/">the full path</a><a href="https://www.linkedin.com/in/izabelagasoyan/" target="_blank" rel="noopener">linkedin</a><a href="https://gasoyanizabela.substack.com" target="_blank" rel="noopener">izamania</a><a href="https://www.instagram.com/ecouture.mag/" target="_blank" rel="noopener">écouture</a></div><span>madrid</span></footer>
+<dialog id="menu" aria-label="menu"><div class="pic"><img class=on src="/map/gtm.jpg" alt="" loading="lazy"><img src="/map/street.jpg" alt="" loading="lazy"><img src="/map/runway2.jpg" alt="" loading="lazy"><img src="/map/steak.jpg" alt="" loading="lazy"><img src="/map/salzburg.jpg" alt="" loading="lazy"></div><ul><li class="x"><button type="button" id="mx">(close)</button></li><li><a href="#rooms">i fill rooms</a></li><li><a href="#markets">i open markets</a></li><li><a href="#zero">i start from zero</a></li><li><a href="#people">i connect people</a></li><li><a href="#mic">i take the mic</a></li><li class="s"><a href="/work/">the full path</a></li><li class="s"><a href="mailto:gasoyanizabela@gmail.com">write to me</a></li></ul></dialog>
 <dialog id="big"><img alt=""><p></p></dialog>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.documentElement.classList.add('js');
-// photos open full size
-const big=$('#big'),show=(src,cap)=>{big.children[0].src=src;big.children[0].alt=cap;big.children[1].textContent=cap;big.showModal()};
-big.onclick=()=>big.close();
+// menu
+const menu=$('#menu'),pics=$$('#menu .pic img');$('#mo').onclick=()=>menu.showModal();$('#mx').onclick=()=>menu.close();
+$$('#menu li a').forEach((a,i)=>{a.onmouseenter=a.onfocus=()=>pics[i]&&pics.forEach((p,j)=>p.classList.toggle('on',i===j));a.addEventListener('click',()=>menu.close())});
+// photos
+const big=$('#big'),show=(src,cap)=>{big.children[0].src=src;big.children[0].alt=cap;big.children[1].textContent=cap;big.showModal()};big.onclick=()=>big.close();
 $$('figure button').forEach(b=>b.onclick=()=>show(b.firstChild.src,b.firstChild.alt));
-// opening orbit
-const N=["sofa", "salzburg", "runway", "panel", "gtm", "street", "rivoli", "bali", "library", "studio", "rome", "trio", "interview", "cap", "shop"],stage=$('#stage'),ring=$('#ring'),n=N.length,T=[];
-let R,rx=-8,ry=18,vx=0,vy=0,down=false,moved=false,lx,ly,sx,sy,seen=true;
-const caps=Object.fromEntries($$('figure img').map(i=>[i.getAttribute('src').slice(5,-4),i.alt]));
-N.forEach((k,i)=>{const y=(i*2+1)/n-1,r=Math.sqrt(1-y*y),p=i*Math.PI*(3-Math.sqrt(5)),e=document.createElement('div');e.className='t';e.innerHTML='<img draggable="false" alt="" src="/map/s/'+k+'.jpg">';
- e.onclick=()=>moved||show('/map/'+(k)+'.jpg',caps[k]||'');ring.append(e);T.push({e,x:Math.cos(p)*r,y:y*.8,z:Math.sin(p)*r})});
-const size=()=>{const w=innerWidth;R=w<821?Math.min(w*.5,250):Math.min(w*.31,innerHeight*.56,520);stage.style.setProperty('--w',(w<821?w*.3:Math.min(w*.145,230))+'px')};size();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});$$('figure').forEach(f=>io.observe(f));
+// orbit
+const N=["rivoli", "salzburg", "runway", "panel", "gtm", "street", "sofa", "bali", "library", "studio", "rome", "steak", "pilates"],stage=$('#stage'),ring=$('#ring'),n=N.length,T=[];let R,rx=-7,ry=24,vx=0,vy=0,down=false,moved=false,lx,ly,sx,sy,seen=true;
+N.forEach((k,i)=>{const y=(i*2+1)/n-1,r=Math.sqrt(1-y*y),p=i*Math.PI*(3-Math.sqrt(5)),e=document.createElement('div');e.className='t';e.innerHTML='<img draggable="false" alt="" src="/map/s/'+k+'.jpg">';e.onclick=()=>moved||show('/map/'+k+'.jpg','');ring.append(e);T.push({e,x:Math.cos(p)*r*1.12,y:y*.8,z:Math.sin(p)*r})});
+const size=()=>{const w=innerWidth;R=w<821?Math.min(w*.56,270):Math.min(w*.34,innerHeight*.6,620);stage.style.setProperty('--w',(w<821?w*.29:Math.min(w*.14,innerHeight*.26,250))+'px')};
 stage.onpointerdown=e=>{down=true;moved=false;lx=sx=e.clientX;ly=sy=e.clientY;vx=vy=0};
-stage.onpointermove=e=>{if(!down)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;if(!moved){if(Math.abs(lx-sx)+Math.abs(ly-sy)<4)return;moved=true;stage.setPointerCapture(e.pointerId);stage.classList.add('drag');$('#hint').style.opacity=0}vx=dx*.18;vy=dy*.18;ry+=vx;rx-=vy};
+stage.onpointermove=e=>{if(!down)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;if(!moved){if(Math.abs(lx-sx)+Math.abs(ly-sy)<4)return;moved=true;stage.setPointerCapture(e.pointerId);stage.classList.add('drag');$('#hint').style.opacity=0}vx=dx*.16;vy=dy*.16;ry+=vx;rx-=vy};
 stage.onpointerup=stage.onpointercancel=()=>{down=false;stage.classList.remove('drag')};
 new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(stage);
-const D=Math.PI/180;
-(function frame(){requestAnimationFrame(frame);if(!seen)return;
- if(!down){ry+=vx;rx-=vy;vx*=.94;vy*=.94;if(!still&&Math.abs(vx)+Math.abs(vy)<.02)ry+=.045}
- rx=Math.max(-60,Math.min(60,rx));ring.style.transform='translateZ(-160px) rotateX('+rx+'deg) rotateY('+ry+'deg)';
- const ca=Math.cos(rx*D),sa=Math.sin(rx*D),cb=Math.cos(ry*D),sb=Math.sin(ry*D);
- for(const t of T){const k=(t.y*sa+(t.z*cb-t.x*sb)*ca+1)/2;t.e.style.opacity=.2+.8*k;t.e.style.zIndex=Math.round(k*100);t.e.style.transform='translate3d('+t.x*R+'px,'+t.y*R+'px,'+t.z*R+'px) rotateY('+-ry+'deg) rotateX('+-rx+'deg) scale('+(.72+.4*k)+')'}})();
-// the line between the places, drawn as you scroll
-const route=$('#route'),line=$('#line');let len=0,P=[];
-const draw=()=>{const o=route.getBoundingClientRect();P=$$('.pin').map(p=>{const b=p.getBoundingClientRect();return[b.left-o.left+6.5,b.top-o.top+6.5]});
- const w=o.width,m=innerWidth<821;let d='M'+w*.12+' -60C'+w*.12+' 0 '+P[0][0]+' '+(P[0][1]-90)+' '+P[0];
- const box=$$('.say').map(e=>{const l=[...e.children].at(-1).getBoundingClientRect();return l.bottom-o.top});
- for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[x,y]=P[i],g=m?15:30,e=box[i-1]+14,h=y-e,c=(i%2?1.02:-.02)*w;
-  d+='C'+(a-g*.6)+' '+b+' '+(a-g)+' '+(b+g*.6)+' '+(a-g)+' '+(b+g*1.8)+'L'+(a-g)+' '+e;
-  d+='C'+(a-g)+' '+(e+h*.3)+' '+c+' '+(e+h*.3)+' '+c+' '+(e+h*.62)+'S'+(x-g*.2)+' '+(y-Math.min(90,h*.2))+' '+x+' '+y}
+const D=Math.PI/180;(function f(){requestAnimationFrame(f);if(!seen)return;if(!down){ry+=vx;rx-=vy;vx*=.94;vy*=.94;if(!still&&Math.abs(vx)+Math.abs(vy)<.02)ry+=.04}
+ rx=Math.max(-50,Math.min(50,rx));ring.style.transform='translateZ(-140px) rotateX('+rx+'deg) rotateY('+ry+'deg)';const ca=Math.cos(rx*D),sa=Math.sin(rx*D),cb=Math.cos(ry*D),sb=Math.sin(ry*D);
+ for(const t of T){const k=(t.y*sa+(t.z*cb-t.x*sb)*ca+1.12)/2.24;t.e.style.zIndex=Math.round(k*100);t.e.style.transform='translate3d('+t.x*R+'px,'+t.y*R+'px,'+t.z*R+'px) rotateY('+-ry+'deg) rotateX('+-rx+'deg) scale('+(.62+.55*k)+')'}})();
+// one line runs behind every photo and ties the story together
+const main=$('#main'),line=$('#line');let len=0;
+const draw=()=>{size();const o=main.getBoundingClientRect(),P=$$('[data-w],.w img').map(e=>{const b=e.getBoundingClientRect();return[b.left-o.left+b.width/2,b.top-o.top,b.bottom-o.top]}),b0=$('.birth').getBoundingClientRect();
+ let d='M'+o.width*.5+' '+(b0.bottom-o.top-parseFloat(getComputedStyle($('.birth')).paddingBottom)+34),q=null;const s0=[o.width*.5,b0.bottom-o.top-parseFloat(getComputedStyle($('.birth')).paddingBottom)+34];
+ P.forEach(p=>{const a=q||s0,h=Math.max(60,p[1]-a[1]);d+=' C'+a[0]+' '+(a[1]+h*.6)+' '+p[0]+' '+(p[1]-h*.5)+' '+p[0]+' '+(p[1]+10)+' L'+p[0]+' '+(p[2]-10);q=[p[0],p[2]-10]});
  line.setAttribute('d',d);len=line.getTotalLength();line.style.strokeDasharray=len;go()};
-const rail=$('#rail'),L=[...rail.children],stops=$$('.stop');let lut=[];
-const go=()=>{const o=route.getBoundingClientRect(),y=innerHeight*.62-o.top;
- if(still)line.style.strokeDashoffset=0;else{let a=0,b=len;for(let i=0;i<14;i++){const c=(a+b)/2;line.getPointAtLength(c).y<y?a=c:b=c}line.style.strokeDashoffset=len-a}
- let k=-1;P.forEach((p,i)=>{if(p[1]<y+60)k=i});rail.classList.toggle('on',k>=0&&k<L.length&&$('#services').getBoundingClientRect().top>innerHeight*.7);L.forEach((a,i)=>a.classList.toggle('here',i===k))};
-addEventListener('scroll',()=>requestAnimationFrame(go),{passive:true});
-new ResizeObserver(()=>{size();draw()}).observe(route);document.fonts?.ready.then(draw);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-$$('figure,.say').forEach(e=>io.observe(e));
+const heros=$$('.hero');
+const go=()=>{const o=main.getBoundingClientRect(),y=innerHeight*.7-o.top;if(still)return;
+ let a=0,b=len;for(let i=0;i<14;i++){const c=(a+b)/2;line.getPointAtLength(c).y<y?a=c:b=c}line.style.strokeDashoffset=len-a;
+ heros.forEach(h=>{const r=h.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)h.firstElementChild.style.setProperty('--p',((r.top+r.height/2-innerHeight/2)/innerHeight*-5).toFixed(2)+'%')})};
+addEventListener('scroll',()=>requestAnimationFrame(go),{passive:true});new ResizeObserver(draw).observe(main);
 }
 </script>
 </body>
