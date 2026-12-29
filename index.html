@@ -144,6 +144,14 @@ footer{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;p
 .end ul{list-style:none;margin:24px 0 28px;padding:0;font-size:clamp(19px,1.7vw,26px);line-height:1.3}.end li+li{margin-top:9px}.end li a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .in-l{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}#mic .ask+.ask{margin-left:22px}
 @media(max-width:820px){.gr .count{gap:14px;margin-top:26px}.gr .count b{display:block!important;margin:0 0 .1em!important}.mk .tall{padding:0 var(--g)}}
+/* home v3: rhythm */
+.ch{margin-bottom:clamp(84px,9vw,150px)}.open{margin-bottom:clamp(56px,6vw,100px)}
+.gr{align-items:center}.gr .tx{grid-column:1/span 5;align-self:end}.gr>.ask{grid-column:1/span 5;grid-row:2;justify-self:start;align-self:start}.gr .count{grid-column:7/-1;grid-row:1/span 2;margin:0}.gr .count b{font-size:clamp(76px,11.4vw,215px)!important}
+.hero .ov{position:absolute;z-index:1;left:var(--g);bottom:clamp(30px,3.6vw,60px);color:#fff;width:min(560px,46vw)}.hero .ov h2{position:static;margin-bottom:.24em}.hero .ov p{margin:0;font-size:clamp(18px,1.75vw,28px);line-height:1.25;letter-spacing:-.02em}.hero .ov .ask{margin-top:22px}#rooms .hero::after{inset:20% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.74))}
+#comm{padding-left:0}#comm .e1{grid-column:1/span 7;grid-row:1}#comm .e1 img{width:100%;height:min(88vh,60vw);object-fit:cover;object-position:30% 20%}#comm .e1 figcaption{padding-left:var(--g)}#comm .tx{grid-column:8/-1;grid-row:1;padding-left:clamp(6px,1.4vw,26px)}
+@media(min-width:821px){.stage{bottom:58px}.hint{bottom:16px;padding:0}}
+@media(max-width:820px){.mk .tall{order:0;margin-top:34px}.mk .tall figcaption{display:block}.gr .tx,.gr .count{align-self:stretch}.gr .count{margin-top:26px}.gr .count{grid-template-columns:auto auto auto;justify-content:space-between}.gr .count b{font-size:19vw!important}.gr>.ask{margin:26px var(--g) 0;align-self:flex-start}
+.hero .ov{right:var(--g);width:auto}#comm .e1{grid-column:1/-1;grid-row:1;margin-top:0}#comm .e1 img{height:auto;aspect-ratio:1/1}#comm .tx{grid-column:1/-1;grid-row:2;padding:26px var(--g) 0}#comm{padding:0}}
 </style>
 </head>
 <body>
@@ -158,15 +166,13 @@ footer{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;p
 </section>
 
 <section class="ch zero gr" id="growth">
- <div class="tx"><h2>gtm and growth</h2><p class="big">one funnel, built and run in 7 days with the pitchless team in madrid.</p><a class="ask" href="/gtm/">see the gtm work</a></div>
+ <div class="tx"><h2>gtm and growth</h2><p class="big">one funnel, built and run in 7 days with the pitchless team in madrid.</p></div>
  <div class="count"><p><b>700</b> leads</p><p><b>125</b> qualified</p><p><b>3</b> demos</p></div>
+ <a class="ask" href="/gtm/">see the gtm work</a>
 </section>
 
-<section class="ch me" id="me"><figure><button type="button"><img data-w src="/map/rivoli.jpg" width="1400" height="1050" alt="paris, rue de rivoli" loading=lazy></button><figcaption>rue de rivoli, paris</figcaption></figure><div class="tx"><h2>5 years studying international relations, to end up in startups ???</h2><p>i was born in tbilisi, i'm french and i live in madrid. came for politics, stayed for vc & startups.</p><p>i like the process, from poems to public affairs strategy, i love turning raw materials into something sellable, appealing.</p><a class="ask" href="/about/">my story</a></div></section>
-
 <section class="ch full" id="rooms">
- <div class="hero"><img data-w src="/map/pilates.jpg" alt="reformer pilates with founders in madrid" loading=lazy><h2>events</h2><span class="at">pilates with founders, madrid</span></div>
- <div class="in"><div class="tx"><p class="big">a gtm night in a poblenou loft, reformer pilates with founders, a lumoo workshop with real garments, the clay launch in madrid.</p><a class="ask" href="/events/">see the events</a></div></div>
+ <div class="hero"><img data-w src="/map/pilates.jpg" alt="reformer pilates with founders in madrid" loading=lazy><div class="ov"><h2>events</h2><p class="big">a gtm night in a poblenou loft, reformer pilates with founders, a lumoo workshop with real garments, the clay launch in madrid.</p><a class="ask" href="/events/">see the events</a></div><span class="at">pilates with founders, madrid</span></div>
 </section>
 
 <section class="ch comm" id="comm"><div class="tx"><h2>communities</h2><p class="big">écouture is the fashion + tech lab i <span style="white-space:nowrap">co-founded</span> in 2025 with isabelle williams.</p><p>i also worked for pitchless, a community of 1,000+ founders in spain.</p><a class="ask" href="/ecouture/">read the story</a></div>
@@ -177,6 +183,8 @@ footer{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;p
  <div class="lead"><figure class="w"><button type="button"><img src="/map/sfw-wide.jpg" width="1280" height="960" alt="interview at sustainable fashion way, 2026" loading=lazy></button><figcaption>interview at sustainable fashion way, 2026</figcaption></figure></div>
  <div class="tx"><h2>talks and writing</h2><p class="big">in english, french, spanish or russian.</p><p>the last ones: a retail panel in madrid (my debut speaking spanish on a panel!), salzburg global, and a pitch to investors i found out about 40 min before.</p><p>the last post: <a class="in-l" href="https://www.linkedin.com/feed/update/urn:li:activity:7541526167879598081/" target="_blank" rel="noopener">how NOT to sell ai to fashion teams (parte dos)</a></p><a class="ask" href="/talks/">see the talks</a> <a class="ask" href="/writing/">read the posts</a></div>
 </section>
+
+<section class="ch me" id="me"><figure><button type="button"><img data-w src="/map/rivoli.jpg" width="1400" height="1050" alt="paris, rue de rivoli" loading=lazy></button><figcaption>rue de rivoli, paris</figcaption></figure><div class="tx"><h2>5 years studying international relations, to end up in startups ???</h2><p>i was born in tbilisi, i'm french and i live in madrid. came for politics, stayed for vc & startups.</p><p>i like the process, from poems to public affairs strategy, i love turning raw materials into something sellable, appealing.</p><a class="ask" href="/about/">my story</a></div></section>
 
 <section class="end" id="next"><img data-w src="/map/xl/sofa.jpg" alt="iza on a red velvet sofa in paris" loading=lazy><div><h2>write to me</h2><ul><li><a href="mailto:gasoyanizabela@gmail.com?subject=first%20demos">first demos for your product</a></li><li><a href="mailto:gasoyanizabela@gmail.com?subject=an%20event">an event</a></li><li><a href="mailto:gasoyanizabela@gmail.com?subject=a%20talk%20or%20a%20panel">a talk or a panel</a></li><li><a href="mailto:gasoyanizabela@gmail.com?subject=a%20restaurant">or a restaurant i should know</a></li></ul><a class="go" href="mailto:gasoyanizabela@gmail.com">gasoyanizabela@gmail.com</a></div></section>
 
@@ -199,7 +207,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 // orbit
 const N=["rooftop", "studio", "int-sofa", "davos", "panel", "florence", "library", "rome", "int-red", "bali", "theatre", "clay", "bar"],stage=$('#stage'),ring=$('#ring'),n=N.length,T=[];let R,rx=-7,ry=24,vx=0,vy=0,down=false,moved=false,lx,ly,sx,sy,seen=true;
 N.forEach((k,i)=>{const y=(i*2+1)/n-1,r=Math.sqrt(1-y*y),p=i*Math.PI*(3-Math.sqrt(5)),e=document.createElement('div');e.className='t';e.innerHTML='<img draggable="false" alt="" src="/map/s/'+k+'.jpg">';e.onclick=()=>moved||show('/map/'+k+'.jpg','');ring.append(e);T.push({e,x:Math.cos(p)*r*1.12,y:y*.8,z:Math.sin(p)*r})});
-const size=()=>{const w=innerWidth;R=w<821?Math.min(w*.56,270):Math.min(w*.34,innerHeight*.6,620);stage.style.setProperty('--w',(w<821?w*.29:Math.min(w*.14,innerHeight*.26,250))+'px')};
+const size=()=>{const w=innerWidth;R=w<821?Math.min(w*.56,270):Math.min(w*.34,innerHeight*.55,620);stage.style.setProperty('--w',(w<821?w*.29:Math.min(w*.14,innerHeight*.26,250))+'px')};
 stage.onpointerdown=e=>{down=true;moved=false;lx=sx=e.clientX;ly=sy=e.clientY;vx=vy=0};
 stage.onpointermove=e=>{if(!down)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;if(!moved){if(Math.abs(lx-sx)+Math.abs(ly-sy)<4)return;moved=true;stage.setPointerCapture(e.pointerId);stage.classList.add('drag');$('#hint').style.opacity=0}vx=dx*.16;vy=dy*.16;ry+=vx;rx-=vy};
 stage.onpointerup=stage.onpointercancel=()=>{down=false;stage.classList.remove('drag')};
