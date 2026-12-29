@@ -151,7 +151,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;p
 .ch{margin-bottom:clamp(84px,9vw,150px)}.open{margin-bottom:clamp(56px,6vw,100px)}
 .gr{align-items:center}.gr .tx{grid-column:1/span 5;align-self:end}.gr>.lk{grid-column:1/span 5;grid-row:2;justify-self:start;align-self:start}.gr .count{grid-column:7/-1;grid-template-columns:auto auto auto;justify-content:space-between;grid-row:1/span 2;margin:0}.gr .count b{font-size:clamp(76px,11.4vw,215px)!important}
 .hero .ov{position:absolute;z-index:1;left:var(--g);bottom:clamp(30px,3.6vw,60px);color:#fff;width:min(560px,46vw)}.hero .ov h2{position:static;margin-bottom:.24em}.hero .ov p{margin:0;font-size:clamp(18px,1.75vw,28px);line-height:1.25;letter-spacing:-.02em}.hero .ov .ask{margin-top:22px}#rooms .hero::after{inset:20% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.74))}
-#comm{padding-left:0}#comm .e1{grid-column:1/span 6;grid-row:1}#comm .e1 img{width:100%;height:min(88vh,60vw);object-fit:cover;object-position:50% 45%}#comm .e1 figcaption{padding-left:var(--g)}#comm .tx{grid-column:7/-1;grid-row:1;padding-left:clamp(6px,1.4vw,26px)}
+#comm{padding-left:0}#comm .e1{grid-column:1/span 6;grid-row:1}#comm .e1 img{width:100%;height:min(88vh,60vw);object-fit:cover;object-position:50% 60%}#comm .e1 figcaption{padding-left:var(--g)}#comm .tx{grid-column:7/-1;grid-row:1;padding-left:clamp(6px,1.4vw,26px)}
 @media(min-width:821px){.stage{bottom:58px}.hint{bottom:16px;padding:0}}
 @media(max-width:820px){.mk .tall{order:0;margin-top:34px}.mk .tall figcaption{display:block}.gr .tx,.gr .count{align-self:stretch}.gr .count{margin-top:26px}.gr .count{grid-template-columns:auto auto auto;justify-content:space-between}.gr .count b{font-size:19vw!important}.gr>.lk{margin:26px var(--g) 0;align-self:flex-start}
 .hero .ov{right:var(--g);width:auto}#comm .e1{grid-column:1/-1;grid-row:1;margin-top:0}#comm .e1 img{height:auto;aspect-ratio:4/5}#comm .tx{grid-column:1/-1;grid-row:2;padding:26px var(--g) 0}#comm{padding:0}}
@@ -178,7 +178,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;p
 @media(max-width:820px){.cd{display:grid!important;grid-template-columns:1fr 1fr;gap:0 12px;padding:0 var(--g)!important}.cd .tx{grid-column:1/-1;padding:0!important}.cd figure,.cd figure.up{grid-column:auto;grid-row:2;width:auto;margin:30px 0 0}.cd figure.up{margin-top:64px}.me figure img{max-height:none;aspect-ratio:4/5}}
 /* home opening: the name first, then the photos open one by one */
 .sub{display:none}.first{margin-bottom:clamp(56px,6vw,100px)}.first .open{margin-bottom:0}
-.nm .first{height:430svh}.nm .open{position:sticky;top:0;height:100svh;min-height:0}
+.nm .first{height:480svh;margin-bottom:-100svh}.nm .open{position:sticky;top:0;height:100svh;min-height:0}
 .nm .open .name{transform-origin:0 0;position:relative;z-index:2}
 .nm .open h1,.nm .pitch p,.nm .pitch .go,.nm .pitch .dn{opacity:var(--h,0);transform:translateY(calc((1 - var(--h,0))*26px))}
 .nm .pitch.shut{visibility:hidden}.nm .hint{opacity:0}
@@ -192,42 +192,55 @@ footer{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;p
 .nm .story{overflow:clip;position:sticky;top:0;height:100svh;margin-top:-100svh;padding-block:0;pointer-events:none;box-sizing:border-box}.nm .story .ph{height:min(78svh,44vw);aspect-ratio:auto}.nm .story.shut{visibility:hidden}.nm .story p,.nm .story .ask{opacity:0}.nm .story .ph>*{scale:0}.nm .story .x1,.nm .story .x2{scale:1;opacity:0}.nm .story .old{color:#8a8a8a}
 @media(max-width:820px) and (max-height:720px){.nm .story{padding-top:84px!important}.nm .story p{font-size:min(6.6vw,3.7svh)!important}.nm .story .ask{display:none}.nm .story .ph{margin-bottom:34px!important}.nm .x1 figcaption,.nm .x2 figcaption{font-size:19px!important}}
 @media(max-width:820px){.story{display:block}.story .ph{margin-top:30px}.nm .story{display:flex;flex-direction:column;align-items:stretch;padding:clamp(92px,13.5svh,118px) 0 0}.nm .story .ln{padding:0 var(--g)}.story p{font-size:min(7.4vw,4svh);margin-bottom:.5em}.nm .story .ask{font-size:18px!important;margin-top:0}.nm .story .ph{flex:1;height:auto;margin:18px var(--g) 46px;min-height:0}.x1{top:9%;height:60%}.x2{top:26%;height:60%}.x3{width:40%;left:30%;top:52%}.x1 figcaption,.x2 figcaption{font-size:24px!important}.x3 figcaption{font-size:15px!important}}
+/* sheets: every chapter slides over the one before */
+.sheet{position:relative;background:#fff;border-top:1px solid var(--ink);padding-bottom:clamp(70px,8vw,130px)}.sheet .ch{margin-bottom:0}.nm .sheet{position:sticky;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column}.nm .sheet>.ch{margin-top:auto}.nm .sheet:not(:last-child){margin-bottom:34svh}.nm .sheet:has(.hero)>.ch{margin:0}
+.lab{display:flex;justify-content:space-between;padding:16px var(--g) clamp(44px,5vw,84px);font-size:16px;line-height:1.4;color:var(--mute)}
+.sheet:has(.hero) .lab,.sheet:has(.end) .lab{padding-bottom:16px}.sheet:has(.hero),.sheet:has(.end){padding-bottom:0}.sheet .end{position:relative}.sheet .hero,.sheet .end{height:calc(100svh - 56px);min-height:460px}
+.nm .sheet::after,.nm .open::after{content:"";position:absolute;inset:0;background:#111;opacity:calc(var(--d,0)*.13);pointer-events:none;z-index:30}
+@media(max-width:820px){.lab{padding:13px var(--g) 34px;font-size:15px}.sheet{padding-bottom:56px}}
+/* the little window */
+.ping{position:fixed;z-index:60;top:18px;right:18px;width:372px;max-width:calc(100vw - 20px);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Geist,sans-serif;color:#1c1c1e;transform:translateX(calc(100% + 40px));opacity:0;transition:transform .62s cubic-bezier(.2,1.12,.32,1),opacity .3s;touch-action:none}.ping.here{transform:translate(var(--x,0),var(--y,0));opacity:1}.ping.hold{transition:none}
+.ping a{display:flex;gap:11px;align-items:center;padding:12px 15px 12px 12px;border-radius:22px;background:rgba(240,240,243,.74);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);box-shadow:0 0 0 .5px rgba(0,0,0,.14),inset 0 0 0 .5px rgba(255,255,255,.65),0 12px 34px rgba(0,0,0,.2),0 2px 8px rgba(0,0,0,.08);-webkit-user-drag:none;user-select:none}
+.ping img{width:42px;height:42px;border-radius:50%;flex:none;pointer-events:none}.ping a span{flex:1;min-width:0;display:block;font-size:14px;line-height:1.28;letter-spacing:-.005em}.ping b,.ping strong,.ping em{display:block;font-style:normal}.ping b{font-weight:400;display:flex;justify-content:space-between}.ping strong{font-weight:650}.ping time{font-size:12px;color:#6b6b70}
+.ping button{position:absolute;left:-7px;top:-7px;width:24px;height:24px;border:0;border-radius:50%;padding:0;background:rgba(246,246,248,.96);box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.18);font:15px/24px sans-serif;color:#444;cursor:pointer;opacity:0;transition:opacity .2s}.ping:hover button,.ping button:focus-visible{opacity:1}
+@media(max-width:820px){.ping{left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));width:auto;transform:translateY(-140%)}.ping button{opacity:0}.ping a span{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.ping{transition:opacity .3s}}
 </style>
 <script>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.add('nm')</script>
 </head>
 <body>
 <main id="main">
-<svg class="wire" aria-hidden="true"><path id="line"/></svg>
 <div class="first"><section class="open"><header><a class="name" href="/"><span>iza</span><span>gasoyan</span></a><nav><a href="mailto:gasoyanizabela@gmail.com">contact</a><button type="button" class="burger" id="mo" aria-label="open menu"><i></i><i></i></button></nav></header><div class="stage" id="stage"><div class="ring" id="ring"></div></div><div class="pitch"><h1><span>i get super</span> <span>creative putting</span> <span>new products</span> <span>on the market</span></h1><p>i'm iza. i do gtm, growth, marketing and pr at lumoo (ai for fashion brands), from madrid.</p><a class="go k" href="mailto:gasoyanizabela@gmail.com">write to me</a><button class="dn" type="button" id="mw">what i do</button></div><p class="sub" aria-hidden="true">i get super creative putting new products on the market</p><p class="hint" id="hint">drag me</p></section><section class="story" aria-label="my story"><div class="ln"><p>i was born in tbilisi, i'm french and i live in madrid</p><p>5 years studying international relations, to end up in startups ???</p><p>i find it refreshing to be able to merge incompatible fields</p><a class="ask" href="/about/">my story</a></div><div class="ph"><img class="p1" src="/map/rivoli.jpg" width="1400" height="1050" alt="iza in paris"><img class="p2" src="/map/desk.jpg" width="1066" height="1600" alt="iza at her desk, papers flying"><figure class="x1 on"><figcaption>creativity</figcaption><img src="/map/mo-red.jpg" width="1000" height="1499" alt="mondrian, creative direction by iza"></figure><figure class="x2 on"><figcaption>tech</figcaption><img src="/map/airport.jpg" width="800" height="600" alt="iza working on her laptop"></figure><figure class="x3 on"><img src="/map/lips.gif" width="800" height="800" alt="a visual iza made with lumoo"><figcaption>i made this one with lumoo</figcaption></figure></div></section></div>
 
-<section class="ch zero gr" id="growth">
+<div class="sheet"><div class="lab"><span>[a]</span><span>what i do</span></div><section class="ch zero gr" id="growth">
  <div class="tx"><h2>gtm and growth</h2><p class="big">one funnel, built and run in 7 days with the pitchless team in madrid.</p></div>
  <div class="count"><p><b>700</b> leads</p><p><b>125</b> qualified</p><p><b>3</b> demos</p></div>
  <div class="lk"><a class="ask" href="/gtm/">see the gtm work</a><a class="ask" href="/markets/">new markets</a></div>
-</section>
+</section></div>
 
-<section class="ch zero cd" id="creative">
+<div class="sheet"><div class="lab"><span>[b]</span><span>what i do</span></div><section class="ch zero cd" id="creative">
  <div class="tx"><h2>creative direction</h2><p class="big">mondrian. i did the creative direction.</p><a class="ask" href="/creative/">see the shoot</a></div>
  <figure><button type="button"><img src="/map/mo-duo.jpg" width="1300" height="1948" alt="mondrian" loading=lazy></button></figure><figure class="up"><button type="button"><img data-w src="/map/mo-phone.jpg" width="1300" height="1948" alt="mondrian" loading=lazy></button></figure>
-</section>
+</section></div>
 
-<section class="ch full" id="rooms">
+<div class="sheet"><div class="lab"><span>[c]</span><span>what i do</span></div><section class="ch full" id="rooms">
  <div class="hero"><img data-w src="/map/pilates.jpg" alt="reformer pilates with founders in madrid" loading=lazy><div class="ov"><h2>events</h2><p class="big">a gtm night in a poblenou loft, reformer pilates with founders, a lumoo workshop with real garments, the clay launch in madrid.</p><a class="ask" href="/events/">see the events</a></div><span class="at">pilates with founders, madrid</span></div>
-</section>
+</section></div>
 
-<section class="ch comm" id="comm"><div class="tx"><h2>communities</h2><p class="big">écouture is the fashion + tech lab i <span style="white-space:nowrap">co-founded</span> in 2025 with isabelle williams.</p><p>i also worked for pitchless, a community of 1,000+ founders in spain.</p><a class="ask" href="/communities/">see the communities</a></div>
-<figure class="e1 w"><button type="button"><img src="/map/planta-baja.jpg" width="722" height="908" alt="écouture launch night, planta baja, madrid, 2025" loading=lazy></button><figcaption><span class="ea">e</span>couture launch night, planta baja, madrid, 2025</figcaption></figure>
-</section>
+<div class="sheet"><div class="lab"><span>[d]</span><span>what i do</span></div><section class="ch comm" id="comm"><div class="tx"><h2>communities</h2><p class="big">écouture is the fashion + tech lab i <span style="white-space:nowrap">co-founded</span> in 2025 with isabelle williams.</p><p>i also worked for pitchless, a community of 1,000+ founders in spain.</p><a class="ask" href="/communities/">see the communities</a></div>
+<figure class="e1 w"><button type="button"><img src="/map/planta-crowd.jpg" width="1066" height="1312" alt="écouture launch night, planta baja, madrid, 2025" loading=lazy></button><figcaption><span class="ea">e</span>couture launch night, planta baja, madrid, 2025</figcaption></figure>
+</section></div>
 
-<section class="ch side r" id="mic">
+<div class="sheet"><div class="lab"><span>[e]</span><span>what i say</span></div><section class="ch side r" id="mic">
  <div class="lead"><figure class="w"><button type="button"><img src="/map/iris-bcn.jpg" width="1800" height="1228" alt="presenting lumoo iris, barcelona, september 2026" loading=lazy></button><figcaption>presenting lumoo iris, barcelona, september 2026</figcaption></figure></div>
  <div class="tx"><h2>talks and writing</h2><p class="big">in english, french, spanish or russian.</p><p>the last ones: a retail panel in madrid (my debut speaking spanish on a panel!), salzburg global, and a pitch to investors i found out about 40 min before.</p><p>the last post: <a class="in-l" href="https://www.linkedin.com/feed/update/urn:li:activity:7541526167879598081/" target="_blank" rel="noopener">how NOT to sell ai to fashion teams (parte dos)</a></p><a class="ask" href="/talks/">see the talks</a> <a class="ask" href="/writing/">read the posts</a></div>
-</section>
+</section></div>
 
-<section class="end" id="next"><img data-w src="/map/xl/sofa.jpg" alt="iza on a red velvet sofa in paris" loading=lazy><div><h2>write to me</h2><ul><li><a href="mailto:gasoyanizabela@gmail.com?subject=first%20demos">first demos for your product</a></li><li><a href="mailto:gasoyanizabela@gmail.com?subject=an%20event">an event</a></li><li><a href="mailto:gasoyanizabela@gmail.com?subject=a%20talk%20or%20a%20panel">a talk or a panel</a></li><li><a href="mailto:gasoyanizabela@gmail.com?subject=a%20restaurant">or a restaurant i should know</a></li></ul><a class="go" href="mailto:gasoyanizabela@gmail.com">gasoyanizabela@gmail.com</a></div></section>
+<div class="sheet"><div class="lab"><span>[f]</span><span>who i am</span></div><section class="end" id="next"><img data-w src="/map/xl/sofa.jpg" alt="iza on a red velvet sofa in paris" loading=lazy><div><h2>write to me</h2><ul><li><a href="mailto:gasoyanizabela@gmail.com?subject=first%20demos">first demos for your product</a></li><li><a href="mailto:gasoyanizabela@gmail.com?subject=an%20event">an event</a></li><li><a href="mailto:gasoyanizabela@gmail.com?subject=a%20talk%20or%20a%20panel">a talk or a panel</a></li><li><a href="mailto:gasoyanizabela@gmail.com?subject=a%20restaurant">or a restaurant i should know</a></li></ul><a class="go" href="mailto:gasoyanizabela@gmail.com">gasoyanizabela@gmail.com</a></div></section></div>
 
 </main>
 <footer><div><a href="https://www.linkedin.com/in/izabelagasoyan/" target="_blank" rel="noopener">linkedin</a><a href="https://gasoyanizabela.substack.com" target="_blank" rel="noopener">izamania</a><a href="https://www.instagram.com/ecouture.mag/" target="_blank" rel="noopener">écouture</a></div><span>madrid</span></footer>
+<div class="ping" id="note" role="status" hidden><a href="#next"><img src="/map/s/iza.jpg" width="160" height="160" alt=""><span><b>iza gasoyan<time>now</time></b><strong>write to me</strong><em>about your product or an event</em></span></a><button type="button" aria-label="dismiss">&times;</button></div>
 <dialog id="menu" aria-label="menu"><div class="bar"><a class="name" href="/"><span>iza</span><span>gasoyan</span></a><button type="button" id="mx">close</button></div><nav><section><h2>what i do</h2><ul><li><a href="/gtm/">go to market</a></li><li><a href="/markets/">new markets</a></li><li><a href="/creative/">creative direction</a></li><li><a href="/events/">events</a></li><li><a href="/communities/">communities</a></li></ul></section><section><h2>what i say</h2><ul><li><a href="/talks/">talks</a></li><li><a href="/writing/">writing</a></li></ul></section><section><h2>who i am</h2><ul><li><a href="/about/">about me</a></li><li><a href="mailto:gasoyanizabela@gmail.com">write to me</a></li></ul></section></nav></dialog>
 <dialog id="big"><img alt=""><p></p></dialog>
 <script>
@@ -259,22 +272,24 @@ const tell=()=>{const e=cl((P-.71)/.05),q=1-cl((P-.43)/.05),m=out(cl((P-.46)/.09
  // creativity comes from the left, tech from the right, and what they make opens where they cross
  X[0].style.translate=-(1-m)*60+'% 0';X[1].style.translate=(1-m)*60+'% 0';X[0].style.opacity=X[1].style.opacity=cl((P-.46)/.04);X[2].style.scale=out(cl((P-.555)/.06));
  const a=cl((P-.6)/.04);ask.style.opacity=a;ask.style.pointerEvents=a>.5&&e<.5?'auto':'none'};
-const open_=()=>{if(!nm)return;P=cl(-intro.getBoundingClientRect().top/(intro.offsetHeight-innerHeight));const n=ez(cl(P/.2)),g=1-n,h=cl((P-.75)/.06);nm.style.translate=box.x*g+'px '+box.y*g+'px';nm.style.scale=1+(box.k-1)*g;const o=intro.firstElementChild;o.style.setProperty('--n',n);o.style.setProperty('--h',h);pit.classList.toggle('shut',h<.05);tell();if(!moved)$('#hint').style.opacity=P>.98?1:0};
+const open_=()=>{if(!nm)return;P=cl(-intro.getBoundingClientRect().top/(intro.offsetHeight-2.22*innerHeight));const n=ez(cl(P/.2)),g=1-n,h=cl((P-.75)/.06);nm.style.translate=box.x*g+'px '+box.y*g+'px';nm.style.scale=1+(box.k-1)*g;const o=intro.firstElementChild;o.style.setProperty('--n',n);o.style.setProperty('--h',h);pit.classList.toggle('shut',h<.05);tell();if(!moved)$('#hint').style.opacity=P>.98?1:0};
 if(nm){addEventListener('scroll',()=>requestAnimationFrame(open_),{passive:true});addEventListener('resize',()=>fit());document.fonts.ready.then(fit);fit()}
 const D=Math.PI/180;(function f(){requestAnimationFrame(f);if(!seen)return;if(!down){ry+=vx;rx-=vy;vx*=.94;vy*=.94;if(!still&&Math.abs(vx)+Math.abs(vy)<.02)ry+=.04}
  rx=Math.max(-50,Math.min(50,rx));ring.style.transform='translateZ(-140px) rotateX('+rx+'deg) rotateY('+ry+'deg)';const ca=Math.cos(rx*D),sa=Math.sin(rx*D),cb=Math.cos(ry*D),sb=Math.sin(ry*D);
  for(let i=0;i<n;i++){const t=T[i],z=ez(cl((P-.74-i*.0155)/.05));t.e.style.visibility=z?'visible':'hidden';const k=(t.y*sa+(t.z*cb-t.x*sb)*ca+1.12)/2.24;t.e.style.zIndex=Math.round(k*100);t.e.style.transform='translate3d('+t.x*R+'px,'+t.y*R+'px,'+t.z*R+'px) rotateY('+-ry+'deg) rotateX('+-rx+'deg) scale('+(.62+.55*k)*z+')'}})();
-// one line runs behind every photo and ties the story together
-const main=$('#main'),line=$('#line');let len=0;
-const draw=()=>{size();const o=main.getBoundingClientRect(),P=$$('[data-w],.w img').filter(e=>innerWidth>820||!e.closest('.four')).map(e=>{const b=e.getBoundingClientRect();return[b.left-o.left+b.width/2,b.top-o.top,b.bottom-o.top]}),b0=$('.first').getBoundingClientRect();
- let d='M'+o.width*.5+' '+(b0.bottom-o.top+10),q=null;const s0=[o.width*.5,b0.bottom-o.top+10];
- P.forEach(p=>{const a=q||s0,h=Math.max(60,p[1]-a[1]);d+=' C'+a[0]+' '+(a[1]+h*.6)+' '+p[0]+' '+(p[1]-h*.5)+' '+p[0]+' '+(p[1]+10)+' L'+p[0]+' '+(p[2]-10);q=[p[0],p[2]-10]});
- line.setAttribute('d',d);len=line.getTotalLength();line.style.strokeDasharray=len;go()};
 const heros=$$('.hero');
-const go=()=>{const o=main.getBoundingClientRect(),y=innerHeight*.7-o.top;if(still)return;
- let a=0,b=len;for(let i=0;i<14;i++){const c=(a+b)/2;line.getPointAtLength(c).y<y?a=c:b=c}line.style.strokeDashoffset=len-a;
+const sh=$$('.sheet'),pin=()=>{size();const v=nm?intro.firstElementChild.offsetHeight:innerHeight;sh.forEach(e=>e.style.top=v-e.offsetHeight+'px')};
+const go=()=>{if(still)return;const y=innerHeight;[intro.firstElementChild,...sh].forEach((e,i,l)=>{const n=l[i+1];if(n)e.style.setProperty('--d',cl(1-n.getBoundingClientRect().top/y).toFixed(3))});
  heros.forEach(h=>{const r=h.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)h.firstElementChild.style.setProperty('--p',((r.top+r.height/2-innerHeight/2)/innerHeight*-5).toFixed(2)+'%')})};
-addEventListener('scroll',()=>requestAnimationFrame(go),{passive:true});new ResizeObserver(draw).observe(main);
+addEventListener('scroll',()=>requestAnimationFrame(go),{passive:true});// one small window, once per visit, after the first proof
+const note=$('#note');let shown=false,tm;const seenIt=v=>{try{return v?sessionStorage.setItem('note','1'):sessionStorage.getItem('note')}catch{return null}};
+const bye=()=>{clearTimeout(tm);note.classList.remove('here','hold');setTimeout(()=>note.hidden=true,600)},wait=()=>{clearTimeout(tm);tm=setTimeout(bye,11000)};
+const ring_=()=>{if(shown&&note.classList.contains('here')&&sh[2].getBoundingClientRect().top<innerHeight*.45)bye();if(shown||menu.open||seenIt())return;const a=sh[1].getBoundingClientRect(),z=sh[5].getBoundingClientRect();if(a.top>innerHeight*.3||z.top<innerHeight)return;shown=true;seenIt(1);note.hidden=false;note.offsetWidth;note.classList.add('here');wait()};
+addEventListener('scroll',()=>requestAnimationFrame(ring_),{passive:true});note.onmouseenter=()=>clearTimeout(tm);note.onmouseleave=wait;note.querySelector('button').onclick=bye;
+{let x0,y0,d=0,ph=matchMedia('(max-width:820px)');const A=note.querySelector('a');A.ondragstart=()=>false;note.onpointerdown=e=>{x0=e.clientX;y0=e.clientY;d=0;clearTimeout(tm)};note.onpointermove=e=>{if(x0==null)return;d=ph.matches?Math.min(0,e.clientY-y0):Math.max(0,e.clientX-x0);if(Math.abs(d)>5){note.classList.add('hold');note.style.setProperty(ph.matches?'--y':'--x',d+'px')}};
+const up=()=>{if(x0==null)return;x0=null;note.classList.remove('hold');note.style.removeProperty('--x');note.style.removeProperty('--y');Math.abs(d)>50?bye():wait()};note.onpointerup=note.onpointercancel=note.onpointerleave=up;
+A.onclick=e=>{e.preventDefault();if(Math.abs(d)>5)return;bye();scrollTo({top:document.documentElement.scrollHeight,behavior:still?'auto':'smooth'})}}
+const ro=new ResizeObserver(()=>{pin();go()});sh.forEach(e=>ro.observe(e));ro.observe(document.documentElement);pin();go();
 }
 </script>
 </body>
