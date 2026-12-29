@@ -99,6 +99,9 @@ footer{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;p
 .pg .cases{margin-top:clamp(70px,8vw,130px)}.pg .gal{margin-block:clamp(20px,2vw,30px) clamp(70px,8vw,130px)}.qt{margin:clamp(30px,4vw,60px) 0 clamp(90px,10vw,160px);font-size:clamp(24px,3vw,46px);line-height:1.18;letter-spacing:-.03em;max-width:22em;text-wrap:balance}
 @media(max-width:820px){.cs{display:block}.cs h2{font-size:11.5vw;margin-bottom:18px}.cs .re{margin-top:22px}}
 .sy{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,1.8vw,30px);align-items:center;margin-top:clamp(90px,11vw,190px)}.sy figure{grid-column:1/span 5;grid-row:1}.sy>div{grid-column:7/-1;grid-row:1}.sy.f figure{grid-column:7/-1}.sy.f>div{grid-column:1/span 5}.sy.int-coat figure{grid-column:2/span 4}.sy p{margin:0 0 .9em;font-size:clamp(18px,1.6vw,25px);line-height:1.4;max-width:24em}.sy b{display:block;font-weight:400;font-size:clamp(34px,4.4vw,72px);line-height:1.02;letter-spacing:-.04em;text-wrap:balance}.sy.end2>div{grid-column:4/-1}
+.cloth{position:absolute;inset:0;pointer-events:auto}.cloth canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0}.cloth img{position:absolute;object-fit:cover;display:block}.cloth.live canvas{opacity:1}.cloth.live img{opacity:0}.k2{left:36.5%;top:7%;width:27%;height:78%;z-index:0}.k1{left:20%;top:12%;width:19%;height:45%;object-position:50% 42%!important}.k3{left:60.5%;top:20%;width:22%;height:44%;object-position:44% 50%!important}
+.ec{position:relative;padding-top:0!important}.ec .cloth{height:100svh;min-height:640px;overflow:hidden}.ec>.top{position:relative;z-index:4;height:100svh;min-height:640px;align-items:end;padding-bottom:clamp(30px,5vh,56px);pointer-events:none}.ec>.top a{pointer-events:auto}.ec>.top h1{grid-column:1/span 7;font-size:clamp(46px,5.6vw,104px)!important;max-width:5.6em}.ec>.top .tx{grid-column:9/-1;background:none}
+@media(max-width:820px){.ec .cloth{position:relative;inset:auto;height:122vw;min-height:0;margin:0 calc(var(--g)*-1);touch-action:pan-y}.ec{display:flex;flex-direction:column}.ec>.top{order:-1;height:auto;min-height:0;padding:112px 0 0}.ec>.top h1{font-size:12vw!important}.k2{left:27%;top:9%;width:50%;height:72%}.k1{left:5.5%;top:26%;width:33%;height:36%}.k3{left:58%;top:52%;width:36.5%;height:36%}}
 @media(max-width:820px){.sy{display:block}.sy>div{margin-top:26px}.sy.f figure{margin-left:14%}.sy.int-coat figure,.sy.int-sofa figure{margin-right:22%}}
 .ea{position:relative;display:inline-block}.ea::before{content:"";position:absolute;left:.2em;top:-.1em;width:.24em;height:.075em;border-radius:1em;background:currentColor;rotate:-32deg}.cs h2 .ea{margin-top:.14em}
 /* menu */
@@ -149,11 +152,14 @@ footer{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;p
 @media(min-width:821px){.stage{bottom:58px}.hint{bottom:16px;padding:0}}
 @media(max-width:820px){.mk .tall{order:0;margin-top:34px}.mk .tall figcaption{display:block}.gr .tx,.gr .count{align-self:stretch}.gr .count{margin-top:26px}.gr .count{grid-template-columns:auto auto auto;justify-content:space-between}.gr .count b{font-size:19vw!important}.gr>.ask{margin:26px var(--g) 0;align-self:flex-start}
 .hero .ov{right:var(--g);width:auto}#comm .e1{grid-column:1/-1;grid-row:1;margin-top:0}#comm .e1 img{height:auto;aspect-ratio:1/1}#comm .tx{grid-column:1/-1;grid-row:2;padding:26px var(--g) 0}#comm{padding:0}}
+/* longer headline */
+.open h1{max-width:9.6em;font-size:clamp(36px,3.7vw,68px)!important;line-height:.98!important;text-wrap:balance}
+@media(max-width:820px){.open h1{font-size:10.2vw!important;max-width:none}}
 </style>
 </head>
 <body>
 <header><a class="name" href="/"><span>iza</span><span>gasoyan</span></a><nav><a href="mailto:gasoyanizabela@gmail.com">contact</a><button type="button" class="burger" id="mo" aria-label="open menu"><i></i><i></i></button></nav></header>
-<main class="pg"><div class="top"><h1>the story behind <span style="white-space:nowrap"><span class="ea">e</span>couture</span></h1><div class="tx"><p class='big'>i co-founded écouture in 2025 with isabelle williams.</p><p>this is from the interview we did that november.</p><a class="ask" href="https://www.instagram.com/ecouture.mag/" target="_blank" rel="noopener">see <span style="white-space:nowrap"><span class="ea">e</span>couture</span> on instagram</a></div></div>
+<main class="pg ec"><div class="cloth"><canvas aria-hidden="true"></canvas><img class="k1" src="/map/ig-bcn.jpg" alt="barcelona, photo by belliams"><img class="k2" src="/map/couture.jpg" alt="paris, 2026"><img class="k3" src="/map/int-red.jpg" alt="iza, écouture, 2025"></div><div class="top"><h1>the story behind <span style="white-space:nowrap"><span class="ea">e</span>couture</span></h1><div class="tx"><p class='big'>i co-founded écouture in 2025 with isabelle williams.</p><p>this is from the interview we did that november.</p><a class="ask" href="https://www.instagram.com/ecouture.mag/" target="_blank" rel="noopener">see <span style="white-space:nowrap"><span class="ea">e</span>couture</span> on instagram</a></div></div>
 <div class="sy int-sofa"><figure class=""><button type="button"><img src="/map/int-sofa.jpg" width="936" height="1678" alt="écouture, 2025" loading="lazy"></button><figcaption><span class="ea">e</span>couture, 2025</figcaption></figure><div><b>i always flirted with fashion, so i ended up studying politics.</b></div></div><div class="sy f int-chair"><figure class=""><button type="button"><img src="/map/int-chair.jpg" width="936" height="704" alt="écouture, 2025" loading="lazy"></button><figcaption><span class="ea">e</span>couture, 2025</figcaption></figure><div><p>i find it refreshing to be able to merge incompatible fields. people always ask, "what do you do exactly? is it a magazine?"</p><b>no, we're a venture and creative lab.</b></div></div><div class="sy int-coat"><figure class=""><button type="button"><img src="/map/int-coat.jpg" width="646" height="1676" alt="écouture, 2025" loading="lazy"></button><figcaption><span class="ea">e</span>couture, 2025</figcaption></figure><div><p>it's not a big deal if you don't know all the fashion history or every brand.</p><b>anyone can talk about fashion.</b></div></div><div class="sy f int-bar"><figure class=""><button type="button"><img src="/map/int-bar.jpg" width="1086" height="1008" alt="écouture, 2025" loading="lazy"></button><figcaption><span class="ea">e</span>couture, 2025</figcaption></figure><div><p>the concept behind écouture is</p><b>innovation through existing fashion tools.</b></div></div><div class="sy end2"><div><p>i just like seeing people create different things and be passionate about something.</p><b>i guess écouture is part of that paradigm.</b></div></div><p class="qt" style="margin-bottom:0">"great things in life always make you sweat, and écouture does make me sweat, at some point it became more than a passion"</p>
 </main>
 <a class="nx" href="/communities/"><span>next</span>communities</a>
@@ -164,6 +170,34 @@ footer{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;p
 const menu=$('#menu'),pics=$$('#menu .pic img');$('#mo').onclick=()=>menu.showModal();$('#mx').onclick=()=>menu.close();
 $$('#menu li a').forEach((a,i)=>{a.onmouseenter=a.onfocus=()=>pics[i]&&pics.forEach((p,j)=>p.classList.toggle('on',i===j));a.addEventListener('click',()=>menu.close())});
 const big=$('#big');big.onclick=()=>big.close();$$('figure button').forEach(b=>b.onclick=()=>{const i=b.firstChild;big.children[0].src=i.src;big.children[0].alt=i.alt;big.children[1].textContent=i.alt;big.showModal()});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});$$('figure').forEach(f=>io.observe(f))}</script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});$$('figure').forEach(f=>io.observe(f))}</script><script>// the three photos move like fabric; without webgl, or with reduced motion, they stay as plain photos
+(()=>{const s=document.querySelector('.cloth');if(!s||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const c=s.querySelector('canvas'),g=c.getContext('webgl2',{alpha:true,antialias:true});if(!g)return;const im=[...s.querySelectorAll('img')];
+const sh=(t,x)=>{const o=g.createShader(t);g.shaderSource(o,x);g.compileShader(o);return o},p=g.createProgram();
+g.attachShader(p,sh(g.VERTEX_SHADER,`#version 300 es
+in vec2 a;uniform vec4 box,uv;uniform vec2 view,A,B,m;uniform float t,k,wind;out vec2 q;out float l;
+void main(){vec2 c=a*2.-1.;float free=smoothstep(.2,1.5,length(c)+a.y*.35);vec2 pos=box.xy+a*box.zw+mix(A,B,free);
+float w=sin(a.y*4.2+t*1.1+k*2.1)*.6+sin(a.x*3.6-t*.9+k)*.4,e=box.z*(.010+wind*.055)*(.35+a.y);pos+=vec2(w,sin(a.x*4.+t*.8+k*1.7)*.8)*e;
+vec2 d=pos-m;float r=length(d)/(box.z*.6),h=exp(-r*r*2.);pos+=d*h*.14;l=1.+cos(a.y*4.2+a.x*2.+t*1.1+k*2.1)*(.018+wind*.10);
+q=uv.xy+a*uv.zw;gl_Position=vec4(pos.x/view.x*2.-1.,1.-pos.y/view.y*2.,0,1);}`));
+g.attachShader(p,sh(g.FRAGMENT_SHADER,`#version 300 es
+precision mediump float;uniform sampler2D i;in vec2 q;in float l;out vec4 o;void main(){o=vec4(min(texture(i,q).rgb*l,1.),1);}`));
+g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))return;g.useProgram(p);
+const N=24,v=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)for(const[i,j]of[[0,0],[1,0],[0,1],[1,0],[1,1],[0,1]])v.push((x+i)/N,(y+j)/N);
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(v),g.STATIC_DRAW);const at=g.getAttribLocation(p,'a');g.enableVertexAttribArray(at);g.vertexAttribPointer(at,2,g.FLOAT,false,0,0);
+const U={};for(const n of['box','uv','view','A','B','m','t','k','wind'])U[n]=g.getUniformLocation(p,n);
+const M=[.9,.45,1.25],S=im.map(()=>({ax:0,ay:0,bx:0,by:0,vx:0,vy:0}));let W,H,O,tx=0,ty=0,mx=-1e4,my=-1e4,wind=0,ly=scrollY,seen=true,T;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;g.viewport(0,0,c.width,c.height);
+ O=im.map(e=>{const w=e.offsetWidth,h=e.offsetHeight,r=(w/h)/(e.naturalWidth/e.naturalHeight),f=(getComputedStyle(e).objectPosition.match(/[\d.]+/g)||[50,50]).map(n=>n/100),a=r<1?r:1,b=r<1?1:1/r;return{b:[e.offsetLeft-c.offsetLeft,e.offsetTop-c.offsetTop,w,h],u:[(1-a)*f[0],(1-b)*f[1],a,b]}})};
+const pt=e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(mx>-9e3)wind=Math.min(1,wind+Math.hypot(x-mx,y-my)/420);mx=x;my=y;tx=(x/W-.5)*-W*.05;ty=(y/H-.5)*-H*.05};
+s.addEventListener('pointermove',pt);s.addEventListener('pointerleave',()=>{tx=ty=0;mx=my=-1e4});
+addEventListener('scroll',()=>{const d=scrollY-ly;ly=scrollY;wind=Math.min(1,wind+Math.abs(d)/900);S.forEach((o,i)=>o.vy-=Math.max(-40,Math.min(40,d))*.05*M[i])},{passive:true});
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(s);
+const f=t=>{requestAnimationFrame(f);if(!seen)return;wind*=.965;g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.uniform2f(U.view,W,H);g.uniform2f(U.m,mx,my);g.uniform1f(U.t,t/1000);g.uniform1f(U.wind,wind);
+ for(const i of[1,0,2]){const o=S[i];o.vx=(o.vx+(tx*M[i]-o.ax)*.02)*.88;o.vy=(o.vy+(ty*M[i]-o.ay)*.02)*.88;o.ax+=o.vx;o.ay+=o.vy;o.bx+=(o.ax-o.bx)*.07;o.by+=(o.ay-o.by)*.07;
+ g.bindTexture(g.TEXTURE_2D,T[i]);g.uniform4fv(U.box,O[i].b);g.uniform4fv(U.uv,O[i].u);g.uniform2f(U.A,o.ax,o.ay);g.uniform2f(U.B,o.bx*1.0,o.by);g.uniform1f(U.k,i);g.drawArrays(g.TRIANGLES,0,N*N*6)}};
+Promise.all(im.map(e=>e.decode())).then(()=>{T=im.map(e=>{const x=g.createTexture();g.bindTexture(g.TEXTURE_2D,x);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,e);g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);return x});
+ size();new ResizeObserver(size).observe(s);s.classList.add('live');requestAnimationFrame(f)}).catch(()=>{})})();
+</script>
 </body>
 </html>
