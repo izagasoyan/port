@@ -294,7 +294,7 @@ const D=Math.PI/180;(function f(){requestAnimationFrame(f);if(!seen)return;if(!d
  rx=Math.max(-50,Math.min(50,rx));ring.style.transform='translateZ(-140px) rotateX('+rx+'deg) rotateY('+ry+'deg)';const ca=Math.cos(rx*D),sa=Math.sin(rx*D),cb=Math.cos(ry*D),sb=Math.sin(ry*D);
  for(let i=0;i<n;i++){const t=T[i],z=ez(cl((P-.74-i*.0155)/.05));t.e.style.visibility=z?'visible':'hidden';const k=(t.y*sa+(t.z*cb-t.x*sb)*ca+1.12)/2.24;t.e.style.zIndex=Math.round(k*100);t.e.style.transform='translate3d('+t.x*R+'px,'+t.y*R+'px,'+t.z*R+'px) rotateY('+-ry+'deg) rotateX('+-rx+'deg) scale('+(.62+.55*k)*z+')'}})();
 const heros=$$('.hero');
-const sh=$$('.sheet'),pin=()=>{size();const v=nm?intro.firstElementChild.offsetHeight:innerHeight;sh.forEach(e=>e.style.top=v-e.offsetHeight+'px')};
+const sh=$$('.sheet'),pin=()=>{size();const v=nm?intro.firstElementChild.offsetHeight:innerHeight;sh.forEach(e=>e.style.top=nm?v-e.offsetHeight+'px':0)};
 const go=()=>{if(still)return;const y=innerHeight;[intro.firstElementChild,...sh].forEach((e,i,l)=>{const n=l[i+1];if(n)e.style.setProperty('--d',cl(1-n.getBoundingClientRect().top/y).toFixed(3))});
  heros.forEach(h=>{const r=h.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)h.firstElementChild.style.setProperty('--p',((r.top+r.height/2-innerHeight/2)/innerHeight*-5).toFixed(2)+'%')})};
 addEventListener('scroll',()=>requestAnimationFrame(go),{passive:true});// one small window, once per visit, after the first proof
